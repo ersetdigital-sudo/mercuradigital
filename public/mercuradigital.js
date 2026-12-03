@@ -395,11 +395,14 @@ let QRIS_URL = '';
 async function loadStore() {
   const get = async p => { const r = await fetch(SUPA.url + '/rest/v1/' + p, { headers: { apikey: SUPA.key }, signal: AbortSignal.timeout(4000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
   try {
-    const [prods, sets] = await Promise.all([get('products?select=kind,service_id,pid,price,active'), get('settings?select=key,value')]);
+    const [prods, sets] = await Promise.all([get('products?select=kind,service_id,pid,name,price,active&order=price'), get('settings?select=key,value')]);
     const map = new Map(prods.map(p => [p.kind + '/' + p.service_id + '/' + p.pid, p]));
     for (const [kind, list] of [['game', GAMES], ['ppob', PPOB]]) for (const svc of list) {
       if (!svc.products) continue;
-      const kept = svc.products.filter(p => { const d = map.get(kind + '/' + svc.id + '/' + p.id); if (d) p.price = d.price; return !d || d.active; });
+      const known = new Set(svc.products.map(p => p.id));
+      // nominals added from /admin
+      const extra = prods.filter(d => d.kind === kind && d.service_id === svc.id && !known.has(d.pid)).map(d => ({ id: d.pid, name: d.name, price: d.price, tag: '', was: 0 }));
+      const kept = svc.products.concat(extra).filter(p => { const d = map.get(kind + '/' + svc.id + '/' + p.id); if (d) p.price = d.price; return !d || d.active; });
       // a service with every product switched off keeps its list; the server still refuses those orders
       if (kept.length) svc.products = kept;
     }
