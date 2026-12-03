@@ -105,7 +105,8 @@ const PPOB = [
     products: mk('vc', [['Google Play Rp50.000', 52500], ['Google Play Rp100.000', 102500, 'Populer'], ['Spotify Premium 1 Bulan', 55000], ['Netflix Gift Card Rp100.000', 105000], ['Voucher Belanja Rp100.000', 101500]]) }
 ];
 
-GAMES.forEach(g => { g.kind = 'game'; });
+GAMES.splice(0, GAMES.length, ...GAMES.filter(g => g.id !== 'valorant' && g.id !== 'steam'));
+GAMES.forEach(g => { g.kind = 'game'; if (['codm', 'ff', 'genshin', 'hok', 'mlbb', 'pubg', 'roblox'].includes(g.id)) g.cover = '/games/' + g.id + '.jpg'; });
 PPOB.forEach(p => { p.kind = 'ppob'; });
 
 const Catalog = {
@@ -113,7 +114,7 @@ const Catalog = {
   product(svc, pid) { return (svc && svc.products || []).find(p => p.id === pid) || null; },
   href(svc, pid) { return '#/' + (svc.kind === 'game' ? 'topup' : 'isi-ulang') + '/' + svc.id + (pid ? '?p=' + pid : ''); },
   /* Pilihan kurasi beranda — ganti dengan data penjualan sebenarnya. */
-  featured: [['ppob', 'pulsa', 'pl4'], ['ppob', 'pln', 'pn3'], ['ppob', 'data', 'dt4'], ['ppob', 'ewallet', 'ew2'], ['game', 'mlbb', 'd4'], ['game', 'ff', 'd3'], ['game', 'valorant', 'v2'], ['game', 'genshin', 'g3']]
+  featured: [['ppob', 'pulsa', 'pl4'], ['ppob', 'pln', 'pn3'], ['ppob', 'data', 'op06'], ['ppob', 'ewallet', 'ew2'], ['game', 'mlbb', 'd3'], ['game', 'ff', 'd3'], ['game', 'hok', 't3'], ['game', 'genshin', 'g3']]
 };
 
 const PAGES = [
@@ -286,6 +287,9 @@ function detectOperator(v) {
   return hit ? hit[0] : '';
 }
 
+/* Nama "Operator · paket" hanya berlaku untuk operator itu. */
+const productOp = p => (p && p.name.includes(' · ') ? p.name.split(' · ')[0] : '');
+
 /* Validasi satu field berdasarkan definisi di data.js. Mengembalikan pesan error atau ''. */
 function validateField(f, raw) {
   const val = String(raw == null ? '' : raw).trim();
@@ -404,7 +408,7 @@ async function loadStore() {
       const extra = prods.filter(d => d.kind === kind && d.service_id === svc.id && !known.has(d.pid)).map(d => ({ id: d.pid, name: d.name, price: d.price, tag: '', was: 0 }));
       const kept = svc.products.concat(extra).filter(p => { const d = map.get(kind + '/' + svc.id + '/' + p.id); if (d) p.price = d.price; return !d || d.active; });
       // a service with every product switched off keeps its list; the server still refuses those orders
-      if (kept.length) svc.products = kept;
+      if (kept.length) svc.products = extra.length ? kept.sort((x, y) => x.price - y.price) : kept;
     }
     for (const { key, value } of sets) { if (key === 'qris_url') QRIS_URL = value; else if (value && (key === 'whatsapp' || key === 'email')) SITE[key] = value; }
   } catch (e) { console.error(e); }
@@ -840,6 +844,8 @@ function PageService(view, kind, id, query) {
     const bad = validateAll();
     if (bad) { const el = $('#f-' + bad.key, view); el.scrollIntoView({ block: 'center', behavior: REDUCED() ? 'auto' : 'smooth' }); el.focus({ preventScroll: true }); return; }
     if (post && !S.bill) { Toast.show('Cek tagihan dulu sebelum membayar.', 'err'); const b = $('#bill-btn', view); b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); return; }
+    const chosen = productOp(Catalog.product(svc, S.productId));
+    if (chosen && chosen !== detectOperator(S.values.phone)) { $('#prod-err', view).textContent = 'Paket ini untuk nomor ' + chosen + '.'; return; }
     if (!post && !S.productId) { $('#prod-err', view).textContent = 'Pilih nominal terlebih dahulu.'; $('#os2', view).scrollIntoView({ block: 'center', behavior: REDUCED() ? 'auto' : 'smooth' }); return; }
     const ok = await Sheet.show({
       title: 'Konfirmasi pembayaran', body: sheetBody(),
@@ -853,13 +859,23 @@ function PageService(view, kind, id, query) {
     } catch (e) { Toast.show(e.message || 'Pesanan gagal dibuat.', 'err'); S.busy = false; paint(); }
   }
 
+  /* Tampilkan hanya paket milik operator nomor yang diketik. */
+  function filterOps() {
+    const ph = svc.fields.find(x => x.detect); if (!ph) return;
+    const op = detectOperator(S.values[ph.key]);
+    $$('input[name="product"]', view).forEach(r => {
+      const po = productOp(Catalog.product(svc, r.value)), hide = !!(po && op && po !== op);
+      r.closest('.opt').hidden = hide;
+      if (hide && r.checked) { r.checked = false; S.productId = ''; }
+    });
+  }
   view.addEventListener('input', e => {
     const t = e.target, key = t.dataset && t.dataset.key; if (!key) return;
     const f = svc.fields.find(x => x.key === key);
     if (f.digits && t.type !== 'email') { const c = t.value.replace(/\D/g, ''); if (c !== t.value) t.value = c; }
     if (f.type === 'phone') { const c = t.value.replace(/[^\d+\s-]/g, ''); if (c !== t.value) t.value = c; }
     S.values[key] = t.value; if (errEl(key).textContent) setErr(f, '');
-    if (f.detect) { const op = detectOperator(t.value), b = $('#op-badge', view); b.hidden = !op; b.textContent = op; }
+    if (f.detect) { const op = detectOperator(t.value), b = $('#op-badge', view); b.hidden = !op; b.textContent = op; filterOps(); }
     if (post && S.bill) { S.bill = null; $('#bill-box', view).innerHTML = billHTML(); }
     paint();
   });
@@ -875,6 +891,7 @@ function PageService(view, kind, id, query) {
 
   svc.fields.forEach(f => { const el = $('#f-' + f.key, view); if (el) el.value = S.values[f.key] || ''; });
   const ph = svc.fields.find(f => f.detect); if (ph) { const op = detectOperator(S.values[ph.key]), b = $('#op-badge', view); if (b) { b.hidden = !op; b.textContent = op; } }
+  filterOps();
   paint();
   if (window.innerWidth >= 1024 && !post && S.productId && !S.values[svc.fields[0].key]) { const fi = $('#f-' + svc.fields[0].key, view); if (fi) fi.focus({ preventScroll: true }); }
   return () => {};

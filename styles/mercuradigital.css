@@ -1036,3 +1036,6 @@ body.is-checkout .toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
   .top__r .top__tx{display:none!important}
   .top__find{display:inline-flex!important;align-items:center;gap:6px;height:44px;padding:0 12px}.top__find kbd{display:none}
 }
+
+.opt[hidden]{display:none!important}
+.cov img,.co-h__ico{object-fit:cover}
