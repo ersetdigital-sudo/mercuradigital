@@ -18,9 +18,9 @@ const beVietnam = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  title: "Kalyvoaruno Games",
+  title: "Mercura Digital",
   description:
-    "Top up game dan kebutuhan digital dengan proses cepat, harga jelas, dan pembayaran praktis.",
+    "Isi ulang, tagihan, dan voucher game dengan total yang tampil sebelum bayar via QRIS.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={`${poppins.variable} ${beVietnam.variable}`}>
       <body>
         {children}
-        <Script src="/kalyvoaruno.js" strategy="afterInteractive" />
+        <Script src="/mercuradigital.js" strategy="afterInteractive" />
       </body>
     </html>
   );

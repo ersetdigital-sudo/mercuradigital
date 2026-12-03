@@ -7,10 +7,10 @@
 
 /* Identitas & kontak. Baris yang dikosongkan otomatis disembunyikan. */
 const SITE = {
-  name: 'Kalyvoaruno Games',
-  first: 'kalyvoaruno',
-  second: 'games',
-  email: 'halo@kalyvoarunogames.com',
+  name: 'Mercura Digital',
+  first: 'mercura',
+  second: 'digital',
+  email: 'halo@mercuradigital.com',
   hours: 'Setiap hari, 08.00–22.00 WIB',
   phone: '',
   whatsapp: '',
@@ -27,35 +27,35 @@ const PAY_METHODS = [
 const mk = (pre, list, unit) => list.map((r, i) => ({ id: pre + (i + 1), name: r[0], price: r[1], tag: r[2] || '', was: 0 }));
 
 const GAMES = [
-  { id: 'mlbb', name: 'Mobile Legends', cat: 'MOBA', color: '#1F5FFF', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzBDMEUwOSIvPjxwYXRoIGQ9Ik0xMDUgMTYwTDE2MCAxMDVIMjQwTDI5NSAxNjBMMjAwIDMwNVoiIGZpbGw9IiNGQ0ZGMUEiIHN0cm9rZT0iI0ZDRkYxQSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMDUgMTYwSDI5NU0xNjAgMTA1TDE4NSAxNjBMMjAwIDMwNU0yNDAgMTA1TDIxNSAxNjBMMjAwIDMwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEMwRTA5IiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==', unit: 'Diamonds', desc: 'Top up Diamonds Mobile Legends: Bang Bang.',
+  { id: 'mlbb', name: 'Mobile Legends', cat: 'MOBA', color: '#1F5FFF', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzNBMTIyMiIvPjxwYXRoIGQ9Ik0xMDUgMTYwTDE2MCAxMDVIMjQwTDI5NSAxNjBMMjAwIDMwNVoiIGZpbGw9IiNGRkZBRTMiIHN0cm9rZT0iI0ZGRkFFMyIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMDUgMTYwSDI5NU0xNjAgMTA1TDE4NSAxNjBMMjAwIDMwNU0yNDAgMTA1TDIxNSAxNjBMMjAwIDMwNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM0ExMjIyIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPg==', unit: 'Diamonds', desc: 'Top up Diamonds Mobile Legends: Bang Bang.',
     fields: [
       { key: 'id', label: 'User ID', digits: true, min: 6, max: 12, placeholder: '12345678', help: 'Buka profil di game untuk melihat User ID.' },
       { key: 'zone', label: 'Zone ID', digits: true, min: 3, max: 5, placeholder: '1234', help: 'Angka dalam kurung di samping User ID.' }],
     products: mk('d', [['3 Diamonds', 1200], ['12 Diamonds', 3500], ['59 Diamonds', 16000], ['86 Diamonds', 22500, 'Populer', 24000], ['172 Diamonds', 44000], ['257 Diamonds', 65000], ['514 Diamonds', 129000], ['Weekly Diamond Pass', 29500, 'Hemat']]) },
-  { id: 'ff', name: 'Free Fire', cat: 'Battle Royale', color: '#FF8A00', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZGMjA3MCIvPjxwYXRoIGQ9Ik0yMDUgNzhDMjMyIDExOCAyODIgMTQ4IDI4MiAyMTRDMjgyIDI2NiAyNDYgMzA4IDIwMCAzMDhDMTU0IDMwOCAxMTggMjcwIDExOCAyMjJDMTE4IDE4NiAxMzYgMTYwIDE1NiAxNDJDMTU4IDE2NiAxNjggMTgwIDE4MCAxODZDMTc2IDE1MCAxODYgMTEwIDIwNSA3OFoiIGZpbGw9IiMwQzBFMDkiIHN0cm9rZT0iIzBDMEUwOSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDMgMTg4QzIxOCAyMTIgMjM4IDIyNiAyMzggMjU2QzIzOCAyODAgMjIyIDI5NiAyMDAgMjk2QzE3OCAyOTYgMTY0IDI4MCAxNjQgMjU4QzE2NCAyMzYgMTg4IDIyNCAyMDMgMTg4WiIgZmlsbD0iI0ZGMjA3MCIvPjwvc3ZnPg==', unit: 'Diamonds', desc: 'Top up Diamonds Free Fire.',
+  { id: 'ff', name: 'Free Fire', cat: 'Battle Royale', color: '#FF8A00', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0Y3NTY3QyIvPjxwYXRoIGQ9Ik0yMDUgNzhDMjMyIDExOCAyODIgMTQ4IDI4MiAyMTRDMjgyIDI2NiAyNDYgMzA4IDIwMCAzMDhDMTU0IDMwOCAxMTggMjcwIDExOCAyMjJDMTE4IDE4NiAxMzYgMTYwIDE1NiAxNDJDMTU4IDE2NiAxNjggMTgwIDE4MCAxODZDMTc2IDE1MCAxODYgMTEwIDIwNSA3OFoiIGZpbGw9IiMzQTEyMjIiIHN0cm9rZT0iIzNBMTIyMiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yMDMgMTg4QzIxOCAyMTIgMjM4IDIyNiAyMzggMjU2QzIzOCAyODAgMjIyIDI5NiAyMDAgMjk2QzE3OCAyOTYgMTY0IDI4MCAxNjQgMjU4QzE2NCAyMzYgMTg4IDIyNCAyMDMgMTg4WiIgZmlsbD0iI0Y3NTY3QyIvPjwvc3ZnPg==', unit: 'Diamonds', desc: 'Top up Diamonds Free Fire.',
     fields: [{ key: 'id', label: 'Player ID', digits: true, min: 8, max: 12, placeholder: '123456789', help: 'Player ID ada di halaman profil.' }],
     products: mk('d', [['12 Diamonds', 1900], ['50 Diamonds', 7500], ['70 Diamonds', 10000, 'Populer'], ['140 Diamonds', 19500], ['355 Diamonds', 49000], ['720 Diamonds', 98000], ['Membership Mingguan', 29000, 'Hemat']]) },
-  { id: 'pubg', name: 'PUBG Mobile', cat: 'Battle Royale', color: '#D9A400', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZDRkYxQSIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTE4IiBmaWxsPSIjMEMwRTA5Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSI5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkNGRjFBIiBzdHJva2Utd2lkdGg9IjkiLz48dGV4dCB4PSIyMDAiIHk9IjIzMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iODgiIGxldHRlci1zcGFjaW5nPSItMiIgZmlsbD0iI0ZDRkYxQSI+VUM8L3RleHQ+PC9zdmc+', unit: 'UC', desc: 'Top up UC PUBG Mobile.',
+  { id: 'pubg', name: 'PUBG Mobile', cat: 'Battle Royale', color: '#D9A400', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZGRkFFMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTE4IiBmaWxsPSIjM0ExMjIyIi8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSI5NCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGQUUzIiBzdHJva2Utd2lkdGg9IjkiLz48dGV4dCB4PSIyMDAiIHk9IjIzMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI5MDAiIGZvbnQtc2l6ZT0iODgiIGxldHRlci1zcGFjaW5nPSItMiIgZmlsbD0iI0ZGRkFFMyI+VUM8L3RleHQ+PC9zdmc+', unit: 'UC', desc: 'Top up UC PUBG Mobile.',
     fields: [{ key: 'id', label: 'Player ID', digits: true, min: 8, max: 12, placeholder: '5123456789', help: 'Player ID ada di halaman profil.' }],
     products: mk('u', [['60 UC', 15000], ['325 UC', 77000, 'Populer'], ['660 UC', 152000], ['1.800 UC', 380000], ['3.850 UC', 760000], ['8.100 UC', 1520000]]) },
-  { id: 'genshin', name: 'Genshin Impact', cat: 'RPG', color: '#6E56F0', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzBDMEUwOSIvPjxwYXRoIGQ9Ik0xOTAgNzhRMjA2IDE4MiAzMTggMTk4UTIwNiAyMTQgMTkwIDMxOFExNzQgMjE0IDYyIDE5OFExNzQgMTgyIDE5MCA3OFoiIGZpbGw9IiNGRjIwNzAiIHN0cm9rZT0iI0ZGMjA3MCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA0KSIvPjxwYXRoIGQ9Ik0zMTIgNjZRMzE4IDEwMCAzNDYgMTA2UTMxOCAxMTIgMzEyIDE0NlEzMDYgMTEyIDI3OCAxMDZRMzA2IDEwMCAzMTIgNjZaIiBmaWxsPSIjRkYyMDcwIi8+PC9zdmc+', unit: 'Genesis Crystals', desc: 'Top up Genesis Crystals Genshin Impact.',
+  { id: 'genshin', name: 'Genshin Impact', cat: 'RPG', color: '#6E56F0', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzNBMTIyMiIvPjxwYXRoIGQ9Ik0xOTAgNzhRMjA2IDE4MiAzMTggMTk4UTIwNiAyMTQgMTkwIDMxOFExNzQgMjE0IDYyIDE5OFExNzQgMTgyIDE5MCA3OFoiIGZpbGw9IiNGNzU2N0MiIHN0cm9rZT0iI0Y3NTY3QyIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMCA0KSIvPjxwYXRoIGQ9Ik0zMTIgNjZRMzE4IDEwMCAzNDYgMTA2UTMxOCAxMTIgMzEyIDE0NlEzMDYgMTEyIDI3OCAxMDZRMzA2IDEwMCAzMTIgNjZaIiBmaWxsPSIjRjc1NjdDIi8+PC9zdmc+', unit: 'Genesis Crystals', desc: 'Top up Genesis Crystals Genshin Impact.',
     fields: [
       { key: 'id', label: 'UID', digits: true, min: 9, max: 10, placeholder: '800123456', help: 'UID tampil di pojok kanan bawah layar.' },
       { key: 'server', label: 'Server', type: 'select', options: ['Asia', 'America', 'Europe', 'TW, HK, MO'] }],
     products: mk('g', [['60 Genesis Crystals', 15000], ['300 + 30 Genesis Crystals', 75000], ['980 + 110 Genesis Crystals', 229000, 'Populer'], ['1.980 + 260 Genesis Crystals', 459000], ['3.280 + 600 Genesis Crystals', 749000], ['Blessing of the Welkin Moon', 69000, 'Hemat']]) },
-  { id: 'valorant', name: 'Valorant', cat: 'FPS', color: '#FF4655', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZGMjA3MCIvPjxwYXRoIGQ9Ik04OCAxMThIMTY0TDIwMCAyMzJMMjM2IDExOEgzMTJMMjI0IDMwMEgxNzZaIiBmaWxsPSIjMEMwRTA5IiBzdHJva2U9IiMwQzBFMDkiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=', unit: 'VP', desc: 'Top up Valorant Points.',
+  { id: 'valorant', name: 'Valorant', cat: 'FPS', color: '#FF4655', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0Y3NTY3QyIvPjxwYXRoIGQ9Ik04OCAxMThIMTY0TDIwMCAyMzJMMjM2IDExOEgzMTJMMjI0IDMwMEgxNzZaIiBmaWxsPSIjM0ExMjIyIiBzdHJva2U9IiMzQTEyMjIiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=', unit: 'VP', desc: 'Top up Valorant Points.',
     fields: [{ key: 'id', label: 'Riot ID', placeholder: 'NamaAnda#1234', pattern: '^.{3,16}#[A-Za-z0-9]{3,5}$', msg: 'Format Riot ID: Nama#TAG, lalu 3–5 huruf atau angka setelah tanda #.', help: 'Tulis lengkap beserta tanda # dan tag.' }],
     products: mk('v', [['475 VP', 49000], ['1.000 VP', 99000, 'Populer'], ['2.050 VP', 199000], ['3.650 VP', 349000], ['5.350 VP', 499000], ['11.000 VP', 999000]]) },
-  { id: 'hok', name: 'Honor of Kings', cat: 'MOBA', color: '#E8B100', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZDRkYxQSIvPjxwYXRoIGQ9Ik0yMDAgODJMMzA0IDExOFYyMTBDMzA0IDI2OCAyNTggMzA0IDIwMCAzMjhDMTQyIDMwNCA5NiAyNjggOTYgMjEwVjExOFoiIGZpbGw9IiMwQzBFMDkiIHN0cm9rZT0iIzBDMEUwOSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNDYgMjMyTDE1NiAxNjBMMTg0IDE5NkwyMDAgMTU2TDIxNiAxOTZMMjQ0IDE2MEwyNTQgMjMyWiIgZmlsbD0iI0ZDRkYxQSIgc3Ryb2tlPSIjRkNGRjFBIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIxNDYiIHk9IjI0MCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIxNCIgcng9IjUiIGZpbGw9IiNGQ0ZGMUEiLz48L3N2Zz4=', unit: 'Tokens', desc: 'Top up Tokens Honor of Kings.',
+  { id: 'hok', name: 'Honor of Kings', cat: 'MOBA', color: '#E8B100', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZGRkFFMyIvPjxwYXRoIGQ9Ik0yMDAgODJMMzA0IDExOFYyMTBDMzA0IDI2OCAyNTggMzA0IDIwMCAzMjhDMTQyIDMwNCA5NiAyNjggOTYgMjEwVjExOFoiIGZpbGw9IiMzQTEyMjIiIHN0cm9rZT0iIzNBMTIyMiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNDYgMjMyTDE1NiAxNjBMMTg0IDE5NkwyMDAgMTU2TDIxNiAxOTZMMjQ0IDE2MEwyNTQgMjMyWiIgZmlsbD0iI0ZGRkFFMyIgc3Ryb2tlPSIjRkZGQUUzIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cmVjdCB4PSIxNDYiIHk9IjI0MCIgd2lkdGg9IjEwOCIgaGVpZ2h0PSIxNCIgcng9IjUiIGZpbGw9IiNGRkZBRTMiLz48L3N2Zz4=', unit: 'Tokens', desc: 'Top up Tokens Honor of Kings.',
     fields: [{ key: 'id', label: 'Player ID', digits: true, min: 6, max: 14, placeholder: '1234567890', help: 'Player ID ada di halaman profil.' }],
     products: mk('t', [['16 Tokens', 4000], ['80 Tokens', 19000], ['240 Tokens', 55000, 'Populer'], ['400 Tokens', 89000], ['800 Tokens', 175000], ['1.200 Tokens', 260000]]) },
-  { id: 'roblox', name: 'Roblox', cat: 'Voucher', color: '#E2231A', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzBDMEUwOSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNCAyMDAgMjAwKSI+PHJlY3QgeD0iMTA0IiB5PSIxMDQiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjgiIGZpbGw9IiNGQ0ZGMUEiLz48cmVjdCB4PSIxNjQiIHk9IjE2NCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTAiIGZpbGw9IiMwQzBFMDkiLz48L2c+PC9zdmc+', unit: 'Robux', desc: 'Top up Robux untuk akun Roblox.',
+  { id: 'roblox', name: 'Roblox', cat: 'Voucher', color: '#E2231A', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iIzNBMTIyMiIvPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNCAyMDAgMjAwKSI+PHJlY3QgeD0iMTA0IiB5PSIxMDQiIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjgiIGZpbGw9IiNGRkZBRTMiLz48cmVjdCB4PSIxNjQiIHk9IjE2NCIgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTAiIGZpbGw9IiMzQTEyMjIiLz48L2c+PC9zdmc+', unit: 'Robux', desc: 'Top up Robux untuk akun Roblox.',
     fields: [{ key: 'id', label: 'Username Roblox', placeholder: 'NamaPengguna', pattern: '^[A-Za-z0-9_]{3,20}$', msg: 'Username 3–20 karakter: huruf, angka, atau garis bawah.', help: 'Pastikan username sesuai akun tujuan.' }],
     products: mk('r', [['80 Robux', 15000], ['400 Robux', 75000, 'Populer'], ['800 Robux', 149000], ['1.700 Robux', 299000], ['4.500 Robux', 749000]]) },
-  { id: 'codm', name: 'Call of Duty Mobile', cat: 'FPS', color: '#2A2A2A', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZDRkYxQSIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBDMEUwOSIgc3Ryb2tlLXdpZHRoPSIyNCIvPjxnIHN0cm9rZT0iIzBDMEUwOSIgc3Ryb2tlLXdpZHRoPSIyNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjAwIDY2VjExOE0yMDAgMjgyVjMzNE02NiAyMDBIMTE4TTI4MiAyMDBIMzM0Ii8+PC9nPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTYiIGZpbGw9IiMwQzBFMDkiLz48L3N2Zz4=', unit: 'CP', desc: 'Top up COD Points Call of Duty Mobile.',
+  { id: 'codm', name: 'Call of Duty Mobile', cat: 'FPS', color: '#2A2A2A', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZGRkFFMyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iOTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzNBMTIyMiIgc3Ryb2tlLXdpZHRoPSIyNCIvPjxnIHN0cm9rZT0iIzNBMTIyMiIgc3Ryb2tlLXdpZHRoPSIyNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjAwIDY2VjExOE0yMDAgMjgyVjMzNE02NiAyMDBIMTE4TTI4MiAyMDBIMzM0Ii8+PC9nPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTYiIGZpbGw9IiMzQTEyMjIiLz48L3N2Zz4=', unit: 'CP', desc: 'Top up COD Points Call of Duty Mobile.',
     fields: [{ key: 'id', label: 'Open ID', digits: true, min: 8, max: 20, placeholder: '6742123456789', help: 'Open ID ada di pengaturan akun.' }],
     products: mk('c', [['31 CP', 5000], ['62 CP', 10000], ['127 CP', 20000], ['321 CP', 50000, 'Populer'], ['645 CP', 100000], ['1.373 CP', 210000], ['2.060 CP', 310000]]) },
-  { id: 'steam', name: 'Steam Wallet', cat: 'Voucher', color: '#1B6FA8', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0ZGMjA3MCIvPjxyZWN0IHg9Ijg0IiB5PSIxMTgiIHdpZHRoPSIyMzIiIGhlaWdodD0iMTY4IiByeD0iMzAiIGZpbGw9IiMwQzBFMDkiLz48cmVjdCB4PSIyMjQiIHk9IjE3OCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI1OCIgcng9IjI5IiBmaWxsPSIjRkYyMDcwIiBzdHJva2U9IiMwQzBFMDkiIHN0cm9rZS13aWR0aD0iMTAiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyMDciIHI9IjExIiBmaWxsPSIjMEMwRTA5Ii8+PC9zdmc+', unit: 'Steam Wallet', desc: 'Kode Steam Wallet dikirim ke email.',
+  { id: 'steam', name: 'Steam Wallet', cat: 'Voucher', color: '#1B6FA8', cover: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI0Y3NTY3QyIvPjxyZWN0IHg9Ijg0IiB5PSIxMTgiIHdpZHRoPSIyMzIiIGhlaWdodD0iMTY4IiByeD0iMzAiIGZpbGw9IiMzQTEyMjIiLz48cmVjdCB4PSIyMjQiIHk9IjE3OCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI1OCIgcng9IjI5IiBmaWxsPSIjRjc1NjdDIiBzdHJva2U9IiMzQTEyMjIiIHN0cm9rZS13aWR0aD0iMTAiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyMDciIHI9IjExIiBmaWxsPSIjM0ExMjIyIi8+PC9zdmc+', unit: 'Steam Wallet', desc: 'Kode Steam Wallet dikirim ke email.',
     fields: [{ key: 'email', label: 'Email Penerima Kode', type: 'email', placeholder: 'nama@email.com', help: 'Kode voucher dikirim ke email ini.' }],
     products: mk('s', [['Steam Wallet Rp12.000', 14000], ['Steam Wallet Rp45.000', 50000], ['Steam Wallet Rp60.000', 66000], ['Steam Wallet Rp90.000', 99000, 'Populer'], ['Steam Wallet Rp120.000', 130000], ['Steam Wallet Rp250.000', 270000], ['Steam Wallet Rp400.000', 430000]]) },
 ];
@@ -63,43 +63,43 @@ const GAMES = [
 const PHONE_FIELD = { key: 'phone', label: 'Nomor HP', type: 'phone', placeholder: '0812 3456 7890', help: 'Nomor tujuan, awalan 08 atau +62.' };
 
 const PPOB = [
-  { id: 'pulsa', name: 'Pulsa', group: 'Prabayar', icon: 'pulsa', color: '#D9480F', ink: '#fff', desc: 'Isi pulsa semua operator.',
+  { id: 'pulsa', name: 'Pulsa', group: 'Prabayar', icon: 'pulsa', color: '#D9480F', ink: '#fff', desc: 'Pulsa untuk nomor operator apa pun.',
     kw: 'isi pulsa telkomsel indosat xl axis tri smartfren',
     fields: [{ ...PHONE_FIELD, detect: true, operator: true }],
     products: mk('pl', [['Pulsa Rp5.000', 6500], ['Pulsa Rp10.000', 11500], ['Pulsa Rp15.000', 16500], ['Pulsa Rp20.000', 21500, 'Populer'], ['Pulsa Rp25.000', 26500], ['Pulsa Rp30.000', 31500], ['Pulsa Rp50.000', 51500], ['Pulsa Rp75.000', 76500], ['Pulsa Rp100.000', 101500]]) },
-  { id: 'data', name: 'Paket Data', group: 'Prabayar', icon: 'data', color: '#2563EB', ink: '#fff', desc: 'Kuota internet semua operator.',
+  { id: 'data', name: 'Paket Data', group: 'Prabayar', icon: 'data', color: '#2563EB', ink: '#fff', desc: 'Paket kuota lintas operator.',
     kw: 'kuota internet gb paket data',
     fields: [{ ...PHONE_FIELD, detect: true, operator: true }],
     products: mk('dt', [['Data 1 GB / 3 hari', 9500], ['Data 3 GB / 30 hari', 24000], ['Data 6 GB / 30 hari', 42000], ['Data 12 GB / 30 hari', 68000, 'Populer', 72000], ['Data 25 GB / 30 hari', 99000], ['Data 45 GB / 30 hari', 139000]]) },
-  { id: 'pln', name: 'Token PLN', group: 'Prabayar', icon: 'pln', color: '#A16207', ink: '#fff', desc: 'Beli token listrik prabayar.',
+  { id: 'pln', name: 'Token PLN', group: 'Prabayar', icon: 'pln', color: '#A16207', ink: '#fff', desc: 'Token untuk meteran prabayar.',
     kw: 'listrik token pln prabayar meteran',
     fields: [{ key: 'meter', label: 'Nomor Meter / ID Pelanggan', digits: true, min: 11, max: 12, placeholder: '12345678901', help: '11–12 digit, tertera di meteran atau struk sebelumnya.' }],
     products: mk('pn', [['Token Rp20.000', 22000], ['Token Rp50.000', 52500], ['Token Rp100.000', 102500, 'Populer', 104000], ['Token Rp200.000', 202500], ['Token Rp500.000', 502500], ['Token Rp1.000.000', 1002500]]) },
-  { id: 'plnpasca', name: 'Tagihan Listrik Pascabayar', short: 'Listrik Pascabayar', group: 'Tagihan', postpaid: true, icon: 'pasca', color: '#0F766E', ink: '#fff', desc: 'Cek dan bayar tagihan listrik bulanan.',
+  { id: 'plnpasca', name: 'Tagihan Listrik Pascabayar', short: 'Listrik Pascabayar', group: 'Tagihan', postpaid: true, icon: 'pasca', color: '#0F766E', ink: '#fff', desc: 'Tagihan PLN bulanan.',
     kw: 'listrik tagihan pascabayar pln bulanan',
     fields: [{ key: 'idpel', label: 'ID Pelanggan', digits: true, min: 12, max: 12, placeholder: '123456789012', help: '12 digit ID pelanggan PLN.' }] },
-  { id: 'bpjs', name: 'BPJS Kesehatan', group: 'Tagihan', postpaid: true, icon: 'bpjs', color: '#15803D', ink: '#fff', desc: 'Bayar iuran BPJS Kesehatan.',
+  { id: 'bpjs', name: 'BPJS Kesehatan', group: 'Tagihan', postpaid: true, icon: 'bpjs', color: '#15803D', ink: '#fff', desc: 'Iuran JKN keluarga.',
     kw: 'bpjs kesehatan iuran jkn',
     fields: [
       { key: 'va', label: 'Nomor VA Keluarga', digits: true, min: 11, max: 16, placeholder: '8888801234567890', help: 'Nomor Virtual Account keluarga BPJS.' },
       { key: 'months', label: 'Bayar untuk', type: 'select', options: ['1 bulan', '2 bulan', '3 bulan', '6 bulan', '12 bulan'] }] },
-  { id: 'pdam', name: 'PDAM', group: 'Tagihan', postpaid: true, icon: 'pdam', color: '#0369A1', ink: '#fff', desc: 'Bayar tagihan air PDAM.',
+  { id: 'pdam', name: 'PDAM', group: 'Tagihan', postpaid: true, icon: 'pdam', color: '#0369A1', ink: '#fff', desc: 'Tagihan air bulanan.',
     kw: 'air pdam tagihan',
     fields: [
       { key: 'area', label: 'Wilayah PDAM', type: 'select', options: ['Jakarta', 'Bandung', 'Surabaya', 'Semarang', 'Medan', 'Makassar', 'Yogyakarta', 'Denpasar'] },
       { key: 'idpel', label: 'Nomor Pelanggan', digits: true, min: 6, max: 14, placeholder: '1234567', help: 'Tertera di bukti tagihan air.' }] },
-  { id: 'internet', name: 'Internet & TV', group: 'Tagihan', postpaid: true, icon: 'inet', color: '#4F46E5', ink: '#fff', desc: 'Tagihan internet rumah dan TV kabel.',
+  { id: 'internet', name: 'Internet & TV', group: 'Tagihan', postpaid: true, icon: 'inet', color: '#4F46E5', ink: '#fff', desc: 'WiFi rumah dan TV berlangganan.',
     kw: 'internet tv kabel wifi indihome biznet myrepublic',
     fields: [
       { key: 'provider', label: 'Penyedia', type: 'select', options: ['IndiHome', 'Biznet Home', 'MyRepublic', 'First Media', 'Oxygen.id'] },
       { key: 'idpel', label: 'Nomor Pelanggan', digits: true, min: 8, max: 14, placeholder: '1234567890', help: 'Tertera di bukti tagihan.' }] },
-  { id: 'ewallet', name: 'Saldo E-Wallet', group: 'Prabayar', icon: 'ewallet', color: '#7E22CE', ink: '#fff', desc: 'Isi saldo DANA, OVO, GoPay, dan lainnya.',
+  { id: 'ewallet', name: 'Saldo E-Wallet', group: 'Prabayar', icon: 'ewallet', color: '#7E22CE', ink: '#fff', desc: 'Saldo DANA, OVO, GoPay, dan kawan-kawan.',
     kw: 'dompet digital dana ovo gopay shopeepay linkaja saldo',
     fields: [
       { key: 'provider', label: 'E-Wallet', type: 'select', options: ['DANA', 'OVO', 'GoPay', 'ShopeePay', 'LinkAja'] },
       { ...PHONE_FIELD, label: 'Nomor Akun E-Wallet', help: 'Nomor HP yang terdaftar di e-wallet.' }],
     products: mk('ew', [['Saldo Rp20.000', 22000], ['Saldo Rp50.000', 52500, 'Populer'], ['Saldo Rp100.000', 102500], ['Saldo Rp200.000', 202500], ['Saldo Rp500.000', 502500]]) },
-  { id: 'voucher', name: 'Voucher Digital', group: 'Prabayar', icon: 'voucher', color: '#BE185D', ink: '#fff', desc: 'Voucher belanja, musik, dan hiburan.',
+  { id: 'voucher', name: 'Voucher Digital', group: 'Prabayar', icon: 'voucher', color: '#BE185D', ink: '#fff', desc: 'Kartu hadiah untuk belanja dan hiburan.',
     kw: 'voucher google play spotify netflix gift card',
     fields: [{ key: 'email', label: 'Email Penerima Voucher', type: 'email', placeholder: 'nama@email.com', help: 'Kode voucher dikirim ke email ini.' }],
     products: mk('vc', [['Google Play Rp50.000', 52500], ['Google Play Rp100.000', 102500, 'Populer'], ['Spotify Premium 1 Bulan', 55000], ['Netflix Gift Card Rp100.000', 105000], ['Voucher Belanja Rp100.000', 101500]]) }
@@ -127,13 +127,13 @@ const PAGES = [
 ];
 
 const FAQ = [
-  ['Bagaimana cara memesan?', 'Pilih layanan atau game, isi data tujuan, pilih nominal, lalu bayar lewat QRIS. Setelah pesanan dibuat, selesaikan pembayaran dari halaman detail pesanan.'],
-  ['Apa saja metode pembayarannya?', 'Pembayaran lewat QRIS, bisa dibayar dari semua aplikasi e-wallet dan m-banking yang mendukung QRIS. Biaya admin ditampilkan sebelum Anda membayar.'],
-  ['Berapa lama batas waktu pembayaran?', 'Setiap pesanan punya batas pembayaran 24 jam. Lewat dari itu, pesanan dibatalkan otomatis.'],
-  ['Di mana saya memantau status pesanan?', 'Buka menu Cek Transaksi lalu masukkan nomor invoice. Status yang dipakai: Menunggu Pembayaran, Diproses, Berhasil, Gagal, dan Dibatalkan. Simpan nomor invoice Anda, karena riwayat tidak disimpan di situs ini.'],
-  ['Salah memasukkan ID atau nomor tujuan, bagaimana?', 'Periksa kembali data sebelum membayar. Pesanan yang sudah berhasil diproses tidak dapat dibatalkan. Hubungi kami bila ada kendala dan siapkan nomor invoice Anda.'],
-  ['Bisakah membatalkan pesanan?', 'Bisa, selama pesanan masih berstatus Menunggu Pembayaran. Buka detail pesanan lalu pilih Batalkan Pesanan.'],
-  ['Apakah saya perlu membuat akun?', 'Tidak perlu. Situs ini juga tidak menyimpan riwayat pesanan di perangkat Anda. Cukup simpan nomor invoice untuk mengecek status pesanan.']
+  ['Gimana urutan memesannya?', 'Pilih layanan, tulis tujuan, tentukan nominal, lalu bayar memakai QRIS dari halaman detail pesanan.'],
+  ['Bisa bayar pakai apa?', 'QRIS, yang bisa dipindai dari aplikasi e-wallet maupun m-banking. Biaya admin tertulis sebelum kamu membayar.'],
+  ['Ada batas waktu bayar?', 'Ada, 24 jam sejak pesanan dibuat. Lewat dari itu pesanan otomatis dibatalkan.'],
+  ['Cara melihat status pesanan?', 'Masuk ke menu Cek Transaksi dan tempel nomor invoice. Statusnya: Menunggu Pembayaran, Diproses, Berhasil, Gagal, atau Dibatalkan.'],
+  ['Terlanjur salah isi ID atau nomor?', 'Cek ulang sebelum membayar. Pesanan yang sudah berhasil tidak bisa ditarik kembali. Kalau ada kendala, hubungi kami dengan nomor invoice.'],
+  ['Pesanan bisa dibatalkan?', 'Bisa selama masih Menunggu Pembayaran, lewat tombol Batalkan Pesanan di halaman detail.'],
+  ['Harus bikin akun?', 'Tidak. Riwayat pesanan juga tidak kami tampilkan di sini, jadi simpan nomor invoicenya.']
 ];
 
 const LEGAL = {
@@ -210,7 +210,7 @@ function ui(name, size) {
 
 function logoMark(size) {
   const s = size || 36;
-  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect x="3" y="3" width="42" height="42" rx="13" fill="#0C0E09"/><path d="M16 12V36M16 25L31 12M20 23L32 36" fill="none" stroke="#FCFF1A" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="37" cy="11" r="4.5" fill="#FF2070"/></svg>`;
+  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect x="3" y="3" width="42" height="42" rx="13" fill="#F7567C"/><path d="M13 35V15L24 27L35 15V35" fill="none" stroke="#FFFAE3" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 
 function logoFull() {
@@ -249,7 +249,7 @@ function maskId(v) {
 }
 function maskName(n) { return String(n).split(' ').map(w => w[0] + '•'.repeat(Math.max(2, w.length - 1))).join(' '); }
 
-function setTitle(t) { document.title = t ? t + ' — ' + SITE.name : SITE.name + ' — Semua Kebutuhan Digital, Satu Tempat'; }
+function setTitle(t) { document.title = t ? t + ' — ' + SITE.name : SITE.name + ' — Isi Ulang dan Voucher Game'; }
 
 function parseQuery(s) {
   const o = {}; new URLSearchParams(s || '').forEach((v, k) => { o[k] = v; }); return o;
@@ -378,112 +378,46 @@ const Pricing = {
 
 class ApiError extends Error {}
 
-const MockBackend = {
-  KEY: 'ka.mockdb',
-  PROCESS_MS: 3500,
-  EXPIRE_MS: 24 * 3600 * 1000,
-  db() { try { return JSON.parse(sessionStorage.getItem(this.KEY) || '{}'); } catch (e) { return {}; } },
-  save(db) { try { sessionStorage.setItem(this.KEY, JSON.stringify(db)); } catch (e) { /* abaikan */ } },
-  hash(s) { return Array.from(String(s)).reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7); },
-  NAMES: ['Budi Santoso', 'Siti Rahayu', 'Agus Wijaya', 'Dewi Lestari', 'Rizky Pratama', 'Nur Aini', 'Hendra Kusuma', 'Maya Sari'],
+/* Backend: Supabase (supabase/01_schema.sql). Kunci ini publik; harga dan status dijaga di database. */
+const SUPA = { url: 'https://kgntlpmmbmqycdkddydp.supabase.co', key: 'sb_publishable_V1SWwxxRw8exQKTY74zRKg_I6W7fTZ3' };
+async function rpc(fn, args) {
+  let r, data;
+  try {
+    r = await fetch(SUPA.url + '/rest/v1/rpc/' + fn, { method: 'POST', headers: { apikey: SUPA.key, 'Content-Type': 'application/json' }, body: JSON.stringify(args) });
+    data = await r.json();
+  } catch (e) { throw new ApiError('Tidak bisa terhubung. Periksa koneksi lalu coba lagi.'); }
+  if (!r.ok) throw new ApiError(data && data.code === 'P0001' ? data.message : 'Terjadi kendala di server. Coba lagi.');
+  return data;
+}
 
-  async inquireBill({ serviceId, fields }) {
-    await delay(700);
-    const svc = Catalog.service('ppob', serviceId);
-    if (!svc || !svc.postpaid) throw new ApiError('Layanan tidak mendukung cek tagihan.');
-    for (const f of svc.fields) { const m = validateField(f, fields[f.key]); if (m) throw new ApiError(m); }
-    const num = String(fields.idpel || fields.va || '');
-    if (/(\d)\1{5,}$/.test(num)) throw new ApiError('Nomor pelanggan tidak ditemukan atau tidak punya tagihan aktif.');
-    const h = this.hash(num + serviceId);
-    const months = parseInt(fields.months, 10) || 1;
-    const base = serviceId === 'bpjs' ? 42000 * months : 60000 + (h % 60) * 5000;
-    const d = new Date();
-    const period = d.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
-    const details = [{ label: 'Periode', value: serviceId === 'bpjs' ? months + ' bulan' : period }];
-    if (serviceId === 'plnpasca') details.push({ label: 'Tarif / Daya', value: 'R1 / ' + [900, 1300, 2200][h % 3] + ' VA' });
-    if (serviceId === 'pdam') details.push({ label: 'Wilayah', value: fields.area });
-    if (serviceId === 'internet') details.push({ label: 'Penyedia', value: fields.provider });
-    return { billRef: 'BILL' + h.toString(36).toUpperCase() + months, customerName: this.NAMES[h % this.NAMES.length], period, amount: base, adminFee: 2500, details };
-  },
-
-  async createOrder(p) {
-    await delay(600);
-    const svc = Catalog.service(p.kind, p.serviceId);
-    if (!svc) throw new ApiError('Layanan tidak ditemukan.');
-    for (const f of svc.fields) { const m = validateField(f, p.fields && p.fields[f.key]); if (m) throw new ApiError(m); }
-    const method = PAY_METHODS.find(m => m.id === p.methodId);
-    if (!method) throw new ApiError('Metode pembayaran tidak valid.');
-    let productName, subtotal;
-    if (svc.postpaid) {
-      const bill = await this.inquireBill({ serviceId: svc.id, fields: p.fields });
-      if (bill.billRef !== p.billRef) throw new ApiError('Tagihan berubah. Silakan cek tagihan lagi.');
-      productName = 'Tagihan ' + (svc.short || svc.name) + ' · ' + bill.period; subtotal = bill.amount + bill.adminFee;
-    } else {
-      const prod = Catalog.product(svc, p.productId);
-      if (!prod) throw new ApiError('Produk tidak ditemukan.');
-      productName = prod.name; subtotal = prod.price;
+let QRIS_URL = '';
+/* Harga, produk aktif, QRIS, dan kontak diatur dari /admin. Gagal memuat = pakai bawaan; harga tagih tetap dari database. */
+async function loadStore() {
+  const get = async p => { const r = await fetch(SUPA.url + '/rest/v1/' + p, { headers: { apikey: SUPA.key }, signal: AbortSignal.timeout(4000) }); if (!r.ok) throw new Error(r.status); return r.json(); };
+  try {
+    const [prods, sets] = await Promise.all([get('products?select=kind,service_id,pid,price,active'), get('settings?select=key,value')]);
+    const map = new Map(prods.map(p => [p.kind + '/' + p.service_id + '/' + p.pid, p]));
+    for (const [kind, list] of [['game', GAMES], ['ppob', PPOB]]) for (const svc of list) {
+      if (!svc.products) continue;
+      const kept = svc.products.filter(p => { const d = map.get(kind + '/' + svc.id + '/' + p.id); if (d) p.price = d.price; return !d || d.active; });
+      // a service with every product switched off keeps its list; the server still refuses those orders
+      if (kept.length) svc.products = kept;
     }
-    const fee = Pricing.fee(method, subtotal);
-    const now = Date.now();
-    const rnd = Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
-    const dt = new Date(now);
-    const id = 'KA' + String(dt.getFullYear()).slice(2) + String(dt.getMonth() + 1).padStart(2, '0') + String(dt.getDate()).padStart(2, '0') + rnd;
-    const order = {
-      id, kind: p.kind, serviceId: svc.id, serviceName: svc.name, productId: p.productId || '', productName,
-      targets: svc.fields.map(f => ({ label: f.label, value: p.fields[f.key], mask: f.type !== 'select' })),
-      subtotal, fee, total: subtotal + fee,
-      methodId: method.id, methodName: method.name, status: 'Menunggu Pembayaran',
-      createdAt: now, expiresAt: now + this.EXPIRE_MS
-    };
-    const db = this.db(); db[id] = order; db.__used = true; this.save(db);
-    return order;
-  },
-
-  /* Status berjalan otomatis: Diproses → Berhasil setelah ±3,5 dtk; menunggu → batal setelah 24 jam. */
-  tick(o) {
-    const now = Date.now();
-    if (o.status === 'Diproses' && now - o.processingAt >= this.PROCESS_MS) { o.status = 'Berhasil'; o.doneAt = o.processingAt + this.PROCESS_MS; }
-    if (o.status === 'Menunggu Pembayaran' && now >= o.expiresAt) { o.status = 'Dibatalkan'; o.doneAt = o.expiresAt; o.note = 'Melewati batas waktu pembayaran.'; }
-    return o;
-  },
-
-  async getOrder(id) {
-    await delay(150);
-    const db = this.db(); const o = db[String(id).toUpperCase()];
-    if (!o) return null;
-    const before = o.status; this.tick(o);
-    if (o.status !== before) { db[o.id] = o; this.save(db); }
-    return o;
-  },
-  async payOrder(id) {
-    await delay(500);
-    const db = this.db(); const o = db[id];
-    if (!o) throw new ApiError('Pesanan tidak ditemukan.');
-    this.tick(o);
-    if (o.status !== 'Menunggu Pembayaran') throw new ApiError('Pesanan ini tidak bisa dibayar lagi.');
-    o.status = 'Diproses'; o.paidAt = o.processingAt = Date.now();
-    db[id] = o; this.save(db);
-    return { order: o };
-  },
-  async cancelOrder(id) {
-    await delay(400);
-    const db = this.db(); const o = db[id];
-    if (!o) throw new ApiError('Pesanan tidak ditemukan.');
-    this.tick(o);
-    if (o.status !== 'Menunggu Pembayaran') throw new ApiError('Hanya pesanan yang menunggu pembayaran yang bisa dibatalkan.');
-    o.status = 'Dibatalkan'; o.doneAt = Date.now(); o.note = 'Dibatalkan oleh Anda.';
-    db[id] = o; this.save(db);
-    return o;
-  },
-  reset() { try { sessionStorage.removeItem(this.KEY); } catch (e) { /* abaikan */ } }
-};
+    for (const { key, value } of sets) { if (key === 'qris_url') QRIS_URL = value; else if (value && (key === 'whatsapp' || key === 'email')) SITE[key] = value; }
+  } catch (e) { console.error(e); }
+}
 
 const Api = {
-  inquireBill: p => MockBackend.inquireBill(p),
-  createOrder: p => MockBackend.createOrder(p),
-  getOrder: id => MockBackend.getOrder(id),
-  payOrder: id => MockBackend.payOrder(id),
-  cancelOrder: id => MockBackend.cancelOrder(id)
+  inquireBill: async () => { throw new ApiError('Cek tagihan belum tersedia. Silakan hubungi kami.'); },
+  createOrder(p) {
+    const svc = Catalog.service(p.kind, p.serviceId);
+    if (!svc) return Promise.reject(new ApiError('Layanan tidak ditemukan.'));
+    for (const f of svc.fields) { const m = validateField(f, p.fields && p.fields[f.key]); if (m) return Promise.reject(new ApiError(m)); }
+    return rpc('create_order', { p_kind: p.kind, p_service: p.serviceId, p_product: p.productId, p_targets: svc.fields.map(f => ({ label: f.label, value: p.fields[f.key], mask: f.type !== 'select' })) });
+  },
+  getOrder: id => rpc('get_order', { p_id: String(id) }),
+  payOrder: async id => ({ order: await rpc('pay_order', { p_id: id }) }),
+  cancelOrder: id => rpc('cancel_order', { p_id: id })
 };
 
 
@@ -599,7 +533,7 @@ const SearchIndex = {
     }).filter(x => x.s >= 0).sort((a, b) => a.s - b.s || orderType[a.it.type] - orderType[b.it.type]);
     scored.forEach(x => out.push(x.it));
     const inv = q.toUpperCase();
-    if (/^KA\w{4,}/i.test(q) && true) out.push({ type: 'Invoice', label: 'Cari invoice ' + inv, sub: 'Buka halaman Pesanan', href: '#/pesanan?q=' + encodeURIComponent(inv) });
+    if (/^MCD\w{4,}/i.test(q) && true) out.push({ type: 'Invoice', label: 'Cari invoice ' + inv, sub: 'Buka halaman Pesanan', href: '#/pesanan?q=' + encodeURIComponent(inv) });
     return out.slice(0, limit || 8);
   },
   suggestions() {
@@ -680,7 +614,7 @@ const Palette = {
 
 /* script 9 */
 
-/* pages/home.js — Beranda Kalyvoaruno: hero kuning + kartu bertumpuk, pita harga berjalan, layanan (daftar), game (poster), tiga kartu langkah bertumpuk, alasan, populer, FAQ, ajakan. */
+/* pages/home.js — Beranda Mercura: hero kuning + kartu bertumpuk, pita harga berjalan, layanan (daftar), game (poster), tiga kartu langkah bertumpuk, alasan, populer, FAQ, ajakan. */
 const minPrice = s => (s.products && s.products.length) ? Math.min(...s.products.map(p => p.price)) : 0;
 
 const GLYPHS = {
@@ -695,27 +629,27 @@ function glyphTile(svc) {
   return `<span class="gl"><svg viewBox="-24 -24 48 48" aria-hidden="true">${GLYPHS[GLYPH_OF[svc.id] || 'coin']}</svg></span>`;
 }
 
-/* Hero: tiga kartu voucher bertumpuk (hitam, merah muda, putih) bergaris tebal, bintang stiker. Datar, tanpa gradasi. */
+/* Hero: ponsel berisi daftar isi ulang, dikelilingi stiker layanan. Datar, garis tebal. */
 function heroCards() {
-  const K = '#0C0E09', P = '#FF2070', Y = '#FCFF1A';
-  const card = (x, y, rot, fill, ink, circ, glyph, small, name, delay) => `<g transform="translate(${x} ${y}) rotate(${rot})"><g class="kbob" style="animation-delay:${delay}s">
-    <rect width="320" height="190" rx="38" fill="${fill}" stroke="${K}" stroke-width="5"/>
-    <circle cx="256" cy="120" r="36" fill="${circ}" stroke="${K}" stroke-width="4"/>
-    <g transform="translate(256 120)">${glyph}</g>
-    <text x="30" y="132" font-family="Be Vietnam Pro,sans-serif" font-weight="700" font-size="14" letter-spacing="1.6" fill="${ink}">${small}</text>
-    <text x="30" y="166" font-family="Poppins,sans-serif" font-weight="800" font-size="30" fill="${ink}">${name}</text></g></g>`;
-  const gem = `<path d="M-17 -6L-9 -16H9L17 -6L0 18Z" fill="${Y}" stroke="${Y}" stroke-width="3" stroke-linejoin="round"/><path d="M-17 -6H17M-5 -6L0 18L5 -6" fill="none" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>`;
-  const bolt = `<path d="M4 -22L-14 3H-2L-6 22L14 -5H2Z" fill="${K}" stroke="${K}" stroke-width="2" stroke-linejoin="round"/>`;
-  const wallet = `<rect x="-19" y="-13" width="38" height="26" rx="6" fill="${P}"/><rect x="4" y="-4" width="15" height="10" rx="5" fill="#fff"/><circle cx="11" cy="1" r="2" fill="${P}"/>`;
-  return `<svg class="art k-art" viewBox="0 0 560 600" role="img" aria-label="Ilustrasi tiga kartu voucher bertumpuk untuk top up diamond, token listrik, dan saldo e-wallet">
-    <ellipse cx="280" cy="566" rx="200" ry="14" fill="${K}" opacity=".12"/>
-    ${card(88, 292, -4, '#fff', K, Y, wallet.replace(/\$\{P\}/g, P), 'SALDO', 'E-Wallet', -3)}
-    ${card(120, 160, 4, P, '#fff', '#fff', bolt, 'LISTRIK', 'Token PLN', -1.5)}
-    ${card(56, 40, -5, K, Y, K, gem, 'GAME', 'Diamond', 0)}
-    <g class="kspin" transform="translate(470 96)"><circle r="44" fill="${K}"/><path d="M0 -26Q3 -3 26 0Q3 3 0 26Q-3 3 -26 0Q-3 -3 0 -26Z" fill="${Y}"/></g>
-    <circle cx="496" cy="470" r="30" fill="${P}" stroke="${K}" stroke-width="5"/>
-    <circle cx="70" cy="530" r="12" fill="${K}"/>
-    <path d="M444 200C500 230 520 300 470 360" fill="none" stroke="${K}" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/>
+  const K = '#3A1222', P = '#F7567C', Y = '#FFFAE3';
+  const row = (y, fill, ink, small, name) => `<rect x="168" y="${y}" width="224" height="76" rx="20" fill="${fill}" stroke="${K}" stroke-width="4"/>
+    <text x="190" y="${y + 31}" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="14" fill="${ink}">${small}</text>
+    <text x="190" y="${y + 57}" font-family="Poppins,sans-serif" font-weight="800" font-size="23" fill="${ink}">${name}</text>`;
+  const sticker = (x, y, fill, delay, glyph) => `<g transform="translate(${x} ${y})"><g class="kbob" style="animation-delay:${delay}s"><circle r="46" fill="${fill}" stroke="${K}" stroke-width="5"/>${glyph}</g></g>`;
+  return `<svg class="art k-art" viewBox="0 0 560 600" role="img" aria-label="Ilustrasi ponsel berisi pilihan diamond game, token listrik, saldo e-wallet, dan pulsa">
+    <ellipse cx="280" cy="576" rx="180" ry="13" fill="${K}" opacity=".12"/>
+    <g transform="rotate(5 280 300)">
+      <rect x="146" y="36" width="268" height="522" rx="46" fill="#fff" stroke="${K}" stroke-width="7"/>
+      <rect x="236" y="56" width="88" height="22" rx="11" fill="${K}"/>
+      <text x="170" y="124" font-family="Poppins,sans-serif" font-weight="800" font-size="25" fill="${K}">Mau isi apa?</text>
+      ${row(146, K, Y, 'Game', 'Diamond')}${row(238, P, '#fff', 'Listrik', 'Token PLN')}${row(330, Y, K, 'Saldo', 'E-Wallet')}${row(422, '#fff', K, 'Nomor HP', 'Pulsa')}
+      <rect x="236" y="528" width="88" height="8" rx="4" fill="${K}"/>
+    </g>
+    ${sticker(112, 168, Y, 0, `<path d="M-21 -7L-11 -19H11L21 -7L0 21Z" fill="${P}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`)}
+    ${sticker(462, 300, P, -1.8, `<path d="M5 -25L-16 4H-2L-6 25L16 -6H2Z" fill="${Y}" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`)}
+    ${sticker(104, 430, '#fff', -3.4, `<rect x="-22" y="-15" width="44" height="31" rx="8" fill="${P}" stroke="${K}" stroke-width="4"/><circle cx="10" cy="1" r="4.5" fill="#fff"/>`)}
+    <g transform="translate(472 96)"><g class="kspin"><circle r="40" fill="${K}"/><path d="M0 -24Q3 -3 24 0Q3 3 0 24Q-3 3 -24 0Q-3 -3 0 -24Z" fill="${Y}"/></g></g>
+    <circle cx="476" cy="484" r="18" fill="${P}" stroke="${K}" stroke-width="5"/><circle cx="72" cy="300" r="10" fill="${K}"/>
   </svg>`;
 }
 
@@ -726,42 +660,45 @@ function PageHome(view) {
   const tick = [['ppob', 'pulsa'], ['ppob', 'pln'], ['ppob', 'data'], ['ppob', 'ewallet'], ['game', 'mlbb'], ['game', 'ff'], ['game', 'valorant'], ['game', 'roblox']].map(t => Catalog.service(t[0], t[1])).filter(Boolean)
     .map(sv => `<li><b>${esc(sv.short || sv.name)}</b> mulai ${rp(cheapest(sv).price)}</li>`).join('');
   const rows = PPOB.map(s => `<a class="k-row" href="${Catalog.href(s)}"><span class="k-row__ico">${ppobIcon(s.icon)}</span><span class="k-row__t"><b>${esc(s.short || s.name)}</b><small>${esc(s.desc)}</small></span><em>${s.postpaid ? 'Cek tagihan' : 'Mulai ' + rp(minPrice(s))}</em></a>`).join('');
-  const gameCard = `<a class="k-row k-row--game" href="/topup"><span class="k-row__ico">${ui('game', 30)}</span><span class="k-row__t"><b>Top Up Game</b><small>Pilih dari ${GAMES.length} game favoritmu.</small></span><em>Mulai ${rp(Math.min(...GAMES.map(minPrice)))}</em></a>`;
-  const steps = [['Pilih layanan', 'Pilih pulsa, tagihan, e-wallet, atau game yang mau diisi.'], ['Isi data dan nominal', 'Masukkan nomor atau ID, lalu pilih nominal. Harga langsung terlihat.'], ['Bayar dan cek transaksi', 'Bayar lewat QRIS, lalu cek status lewat nomor invoice.']]
+  const gameCard = `<a class="k-row k-row--game" href="/topup"><span class="k-row__ico">${ui('game', 30)}</span><span class="k-row__t"><b>Top Up Game</b><small>${GAMES.length} judul siap diisi.</small></span><em>Mulai ${rp(Math.min(...GAMES.map(minPrice)))}</em></a>`;
+  const steps = [['Tentukan kebutuhan', 'Buka layanan atau game yang kamu cari.'], ['Lengkapi tujuan', 'Tulis nomor atau ID, pilih nominalnya, dan periksa harganya.'], ['Scan QRIS', 'Bayar dari aplikasi apa pun, simpan nomor invoicenya.']]
     .map((s, i) => `<li class="k-step k-step--${i + 1}"><span class="k-step__n">Langkah ${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
-  const facts = [[GAMES.length, 'game tersedia'], [PPOB.length, 'layanan isi ulang dan tagihan'], [PAY_METHODS[0].name, 'bayar dari semua e-wallet dan m-banking']].map((f, i) => `<li class="k-fact k-fact--${i + 1}"><b>${f[0]}</b><span>${f[1]}</span></li>`).join('');
-  const why = [['tag', 'Harga terlihat sebelum bayar', 'Harga dan biaya admin ditampilkan lebih dulu, tidak ada kejutan di akhir.'], ['search', 'Tanpa akun', 'Langsung pesan tanpa daftar. Status dicek pakai nomor invoice.'], ['help', 'Bantuan tersedia', 'Pertanyaan umum dan kontak ada di halaman Bantuan.']]
-    .map(w => `<li><span class="k-why__i">${ui(w[0], 22)}</span><span><b>${w[1]}</b><small>${w[2]}</small></span></li>`).join('');
+  const facts = [[GAMES.length, 'judul game'], [PPOB.length, 'jenis isi ulang dan tagihan'], [PAY_METHODS[0].name, 'satu kode untuk e-wallet dan m-banking']].map((f, i) => `<li class="k-fact k-fact--${i + 1}"><b>${f[0]}</b><span>${f[1]}</span></li>`).join('');
+  const why = [['Totalnya kelihatan dulu', 'Harga produk dan biaya admin muncul sebelum kamu menekan bayar.'], ['Tidak perlu daftar', 'Tak ada kata sandi untuk diingat. Cukup simpan nomor invoice.'], ['Bisa dibatalkan', 'Selama belum dibayar, pesanan bisa kamu batalkan sendiri.'], ['Waktu bayar 24 jam', 'Lewat dari itu pesanan batal otomatis.'], ['Ada tempat bertanya', 'Jawaban umum dan kontak ada di halaman Bantuan.']]
+    .map(w => `<li><b>${w[0]}</b><small>${w[1]}</small></li>`).join('');
+  const ex = Catalog.service('ppob', 'pulsa').products.slice(0, 2).pop(), exFee = Pricing.fee(PAY_METHODS[0], ex.price);
+  const struk = `<figure class="k-struk"><figcaption><b>${esc(SITE.name)}</b><small>Contoh rincian pesanan</small></figcaption><dl><div><dt>${esc(ex.name)}</dt><dd>${rp(ex.price)}</dd></div><div><dt>Biaya admin ${Pricing.feeLabel(PAY_METHODS[0])}</dt><dd>${rp(exFee)}</dd></div><div class="tot"><dt>Total bayar</dt><dd>${rp(ex.price + exFee)}</dd></div></dl><p>Dibayar lewat QRIS</p></figure>`;
   const best = Catalog.featured.map(f => { const svc = Catalog.service(f[0], f[1]), p = Catalog.product(svc, f[2]); if (!svc || !p) return ''; return `<a class="bst" href="${Catalog.href(svc, p.id)}">${glyphTile(svc)}<span class="bst__t"><small>${esc(svc.short || svc.name)}</small><b>${esc(p.name)}</b></span><span class="bst__p">${rp(p.price)}</span></a>`; }).join('');
   const faq = FAQ.slice(0, 4).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('');
 
   view.innerHTML = `
   <section class="k-hero" aria-labelledby="h1"><div class="wrap k-hero__in">
     <div class="k-hero__txt">
-      <p class="k-pill">Top up · Isi ulang · Tagihan</p>
-      <h1 id="h1">Harga top up <span class="k-nb"><span class="k-hl">kelihatan dulu</span>,</span> baru bayar.</h1>
-      <p class="k-sub">Pulsa, token listrik, saldo e-wallet, tagihan, sampai diamond game favoritmu. Tanpa akun, dan status transaksi bisa dicek lewat nomor invoice.</p>
-      <div class="k-cta"><a class="btn btn--accent btn--lg" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="btn btn--ghost btn--lg" href="/isi-ulang">Isi Ulang &amp; Tagihan</a></div>
+      <p class="k-pill">Pulsa · Tagihan · Voucher game</p>
+      <h1 id="h1">Isi ulang apa saja, <span class="k-nb"><span class="k-hl">totalnya jelas</span></span> dari awal.</h1>
+      <p class="k-sub">Dari kuota, listrik, dan saldo dompet digital sampai item game. Pesan tanpa daftar, lalu pantau lewat nomor invoice.</p>
+      <div class="k-cta"><a class="btn btn--accent btn--lg" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="btn btn--ghost btn--lg" href="/isi-ulang">Pulsa &amp; Tagihan</a></div>
     </div>
     <div class="k-hero__vis">${heroCards()}</div>
   </div></section>
   <div class="k-band" aria-label="Harga mulai dari"><ul class="k-band__track">${tick}</ul><ul class="k-band__track" aria-hidden="true">${tick}</ul></div>
 
-  <section class="wrap k-sec" aria-labelledby="h-srv">${secHead('Pilih layanan', 'Pulsa, listrik, internet, BPJS, sampai top up game. Harga mulai dari terlihat di tiap kartu.', 'h-srv')}
+  <section class="wrap k-sec" aria-labelledby="h-srv">${secHead('Mau isi apa hari ini?', 'Tiap kartu menampilkan harga termurah, jadi bisa dikira-kira sebelum mulai.', 'h-srv')}
     <div class="k-rows">${rows}${gameCard}</div>
   </section>
-  <section class="wrap k-sec" aria-labelledby="h-how">${secHead('Cara memesan', 'Tiga langkah, selesai di satu halaman.', 'h-how')}<ol class="k-steps">${steps}</ol></section>
+  <section class="wrap k-sec" aria-labelledby="h-how">${secHead('Alurnya singkat', 'Cukup tiga langkah dari pilih sampai bayar.', 'h-how')}<ol class="k-steps">${steps}</ol></section>
 
   <section class="wrap k-sec" aria-labelledby="h-why"><div class="k-whywrap">
-    <div><h2 id="h-why">Kenapa Kalyvoaruno</h2><ul class="k-facts">${facts}</ul></div>
-    <ul class="k-why">${why}</ul></div></section>
+    <div class="k-whytxt"><h2 id="h-why">Kenapa Mercura Digital?</h2><ul class="k-why">${why}</ul></div>
+    ${struk}
+    <ul class="k-facts">${facts}</ul></div></section>
 
-  <section class="wrap k-sec" aria-labelledby="h-best">${secHead('Produk populer', 'Langsung ke checkout dengan nominal terpilih.', 'h-best')}<div class="bstgrid">${best}</div></section>
+  <section class="wrap k-sec" aria-labelledby="h-best">${secHead('Pilihan cepat', 'Sekali ketuk, nominalnya sudah terpilih.', 'h-best')}<div class="bstgrid">${best}</div></section>
 
-  <section class="wrap k-sec" aria-labelledby="h-faq"><div class="k-faqwrap"><div><h2 id="h-faq">Pertanyaan yang sering muncul</h2><p class="muted">Masih ada yang kurang jelas? Buka halaman Bantuan.</p><a class="btn btn--ghost" href="/bantuan">Buka Bantuan ${ui('arrow', 18)}</a></div>
+  <section class="wrap k-sec" aria-labelledby="h-faq"><div class="k-faqwrap"><div><h2 id="h-faq">Sebelum kamu bertanya</h2><p class="muted">Belum terjawab? Lanjut ke halaman Bantuan.</p><a class="btn btn--ghost" href="/bantuan">Buka Bantuan ${ui('arrow', 18)}</a></div>
     <div class="faq">${faq}</div></div></section>
 
-  <section class="wrap k-sec"><div class="k-cta2"><div><h2>Siap isi ulang atau top up?</h2><p>Pilih layanan, isi data, dan bayar. Tanpa buat akun.</p></div><a class="btn btn--accent btn--lg" href="/isi-ulang">Mulai Sekarang ${ui('arrow', 18)}</a></div></section>`;
+  <section class="wrap k-sec"><div class="k-cta2"><div><h2>Ada yang perlu diisi?</h2><p>Pilih, isi tujuan, scan. Selesai tanpa daftar.</p></div><a class="btn btn--accent btn--lg" href="/isi-ulang">Lihat Layanan ${ui('arrow', 18)}</a></div></section>`;
   return () => {};
 }
 
@@ -774,7 +711,7 @@ function PageGames(view) {
   const cats = ['Semua', ...Array.from(new Set(GAMES.map(g => g.cat)))];
   view.innerHTML = `<div class="wrap pg">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a>${ui('chevR', 14)}<span aria-current="page">Top Up Game</span></nav>
-    <header class="ph"><h1>Top up game favoritmu.</h1><p class="ph__sub">Isi ID akun, pilih nominal, bayar. ${GAMES.length} game tersedia.</p></header>
+    <header class="ph"><h1>Pilih game, isi itemnya.</h1><p class="ph__sub">${GAMES.length} judul. Siapkan ID akunmu.</p></header>
     <div class="filters"><div class="search"><label class="sr" for="g-q">Cari game</label>${ui('search', 18)}<input id="g-q" type="search" placeholder="Cari game…" autocomplete="off"></div>
       <label class="sr" for="g-sort">Urutkan</label><select id="g-sort" class="select"><option value="pop">Urutan awal</option><option value="az">A–Z</option><option value="za">Z–A</option></select></div>
     <div class="chips" id="g-cats" role="group" aria-label="Kategori">${cats.map((c, i) => `<button type="button" data-cat="${esc(c)}" aria-pressed="${i === 0}">${esc(c)}</button>`).join('')}</div>
@@ -800,7 +737,7 @@ function PagePpob(view) {
   const groups = ['Semua', 'Prabayar', 'Tagihan'];
   view.innerHTML = `<div class="wrap pg">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a>${ui('chevR', 14)}<span aria-current="page">Isi Ulang &amp; Tagihan</span></nav>
-    <header class="ph"><h1>Isi ulang dan bayar tagihan.</h1><p class="ph__sub">Pulsa, data, listrik, tagihan, e-wallet, dan voucher digital.</p></header>
+    <header class="ph"><h1>Pulsa dan tagihan rumah.</h1><p class="ph__sub">Kuota, listrik, air, internet, dompet digital, dan voucher.</p></header>
     <div class="filters"><div class="search"><label class="sr" for="p-q">Cari layanan</label>${ui('search', 18)}<input id="p-q" type="search" placeholder="Cari layanan…" autocomplete="off"></div></div>
     <div class="chips" id="p-cats" role="group" aria-label="Jenis layanan">${groups.map((c, i) => `<button type="button" data-cat="${c}" aria-pressed="${i === 0}">${c}</button>`).join('')}</div>
     <div id="p-out" aria-live="polite"></div></div>`;
@@ -842,13 +779,13 @@ function PageService(view, kind, id, query) {
 
   const cardData = `<section class="kc" aria-labelledby="kc-data"><header class="kc__h"><h2 id="kc-data">${kind === 'game' ? 'Data akun' : 'Data tujuan'}</h2><p>${kind === 'game' ? 'Isi ID akun game tempat item dikirim.' : 'Isi nomor tujuan dengan teliti.'}</p></header><div class="fields">${svc.fields.map(fieldHTML).join('')}</div>${post ? '<button type="button" class="btn btn--ink" id="bill-btn" style="margin-top:14px">Cek Tagihan</button>' : ''}</section>`;
   const cardProd = `<section class="kc" aria-labelledby="os2"><header class="kc__h"><h2 id="os2">${post ? 'Rincian tagihan' : 'Pilih nominal'}</h2><p>${post ? 'Tagihan muncul setelah data dicek.' : 'Biaya admin dihitung saat memilih pembayaran.'}</p></header>${prodHTML}</section>`;
-  const labels = post ? ['Data', 'Tagihan', 'Bayar'] : ['Nominal', 'Data', 'Bayar'];
+  const labels = ['Data', post ? 'Tagihan' : 'Nominal', 'Bayar'];
 
   view.innerHTML = `<div class="wrap kpg">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a>${ui('chevR', 14)}<a href="${listPath}">${kind === 'game' ? 'Top Up Game' : 'Isi Ulang & Tagihan'}</a>${ui('chevR', 14)}<span aria-current="page">${esc(svc.name)}</span></nav>
     <header class="co-h">${svcIconHTML(svc, 'co-h__ico')}<div><h1>${esc(svc.name)}</h1><p>${esc(svc.desc)}</p></div></header>
     <ol class="kst" id="stepper" aria-label="Progres pesanan">${labels.map((l, i) => `<li data-s="${i}"><i>${i + 1}</i><span>${l}</span></li>`).join('')}</ol>
-    <form id="co-form" novalidate autocomplete="off">${post ? cardData + cardProd : cardProd + cardData}</form></div>
+    <form id="co-form" novalidate autocomplete="off">${cardData}${cardProd}</form></div>
     <div class="kbar"><div class="kbar__in"><div class="kbar__t"><small id="kb-sub">Pilih nominal dulu</small><b id="kb-total">—</b></div><button type="button" class="btn btn--accent btn--lg" id="cb-btn" data-pay>Bayar dengan QRIS</button></div></div>`;
 
   const dataOk = () => svc.fields.every(f => !validateField(f, S.values[f.key]));
@@ -866,7 +803,7 @@ function PageService(view, kind, id, query) {
     const b = $('#cb-btn', view); b.disabled = S.busy; b.textContent = S.busy ? 'Memproses…' : 'Bayar dengan QRIS';
     const bb = $('#bill-btn', view); if (bb) { bb.disabled = S.inquiring; bb.textContent = S.inquiring ? 'Memeriksa…' : S.bill ? 'Cek Ulang Tagihan' : 'Cek Tagihan'; }
     const prodDone = post ? !!S.bill : !!S.productId, dd = dataOk();
-    const done = post ? [dd, prodDone, false] : [prodDone, dd, false];
+    const done = [dd, prodDone, false];
     let now = done.findIndex(x => !x); if (now < 0) now = 2;
     $$('#stepper li', view).forEach((li, i) => { li.classList.toggle('is-done', !!done[i]); li.classList.toggle('is-now', i === now && !done[i] || (i === 2 && now === 2)); });
   }
@@ -951,13 +888,13 @@ function PageOrders(view, query) {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a>${ui('chevR', 14)}<span aria-current="page">Cek Transaksi</span></nav>
     <section class="lookup" aria-labelledby="lk-h">
       <span class="lookup__ico">${ui('receipt', 30)}</span>
-      <h1 id="lk-h">Cek status transaksi.</h1>
-      <p class="ph__sub">Masukkan nomor invoice yang kamu terima saat membuat pesanan.</p>
+      <h1 id="lk-h">Lacak pesananmu.</h1>
+      <p class="ph__sub">Tempel nomor invoice dari halaman pesananmu.</p>
       <form class="lookup__form" id="inv-form" role="search" novalidate>
-        <div class="field"><label for="inv-q">Nomor invoice</label><input id="inv-q" type="text" placeholder="Nomor invoice" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(pre)}" aria-describedby="inv-err"><p class="field__hint">Diawali huruf KA, diikuti angka dan huruf.</p><p class="field__err" id="inv-err" role="alert"></p></div>
+        <div class="field"><label for="inv-q">Nomor invoice</label><input id="inv-q" type="text" placeholder="Nomor invoice" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${esc(pre)}" aria-describedby="inv-err"><p class="field__hint">Diawali huruf MCD, diikuti angka dan huruf.</p><p class="field__err" id="inv-err" role="alert"></p></div>
         <button class="btn btn--accent btn--lg btn--block" type="submit" id="inv-btn">Cek Transaksi</button>
       </form>
-      <p class="lookup__note">${ui('info', 16)} Demi privasi, riwayat pesanan tidak disimpan di perangkat ini. Simpan nomor invoice kamu.</p>
+      <p class="lookup__note">${ui('info', 16)} Kami tidak menampilkan daftar pesanan di sini, jadi catat nomor invoicenya.</p>
     </section>
     <p class="lookup__more">Belum punya pesanan? <a href="/isi-ulang">Mulai memesan</a></p></div>`;
   const inp = $('#inv-q', view), err = $('#inv-err', view), btn = $('#inv-btn', view); let alive = true;
@@ -984,7 +921,7 @@ function payPanel(o) {
   const total = rp(o.total);
   let visual = '', title = '', steps = [];
   if (o.methodId === 'qris') {
-    visual = `<div class="qr"><img src="/assets/images/payments/qris-baru.png" alt="Kode QRIS" style="width:100%;max-width:220px;height:auto;display:block;background:#fff;border-radius:12px"/><small>Kode QRIS · ${total}</small></div>`;
+    visual = `<div class="qr"><img src="${esc(QRIS_URL)}" alt="Kode QRIS" onerror="this.replaceWith('QRIS belum tersedia')" style="width:100%;max-width:220px;height:auto;display:block;background:#fff;border-radius:12px"/><small>Kode QRIS · ${total}</small></div>`;
     title = 'Bayar dengan QRIS';
     steps = ['Buka aplikasi e-wallet atau m-banking apa pun yang mendukung QRIS.', 'Pindai kode QRIS di samping.', 'Pastikan total ' + total + ', lalu konfirmasi pembayaran.'];
   } else if (o.methodId === 'va') {
@@ -1001,7 +938,7 @@ function payPanel(o) {
     const nm = o.methodName;
     visual = `<div class="acct"><small>Metode bayar</small><b>${esc(nm)}</b><small>Tagihan ${total} dikirim ke akun ${esc(nm)} Anda</small></div>`;
     title = 'Bayar lewat ' + nm;
-    steps = ['Tekan Bayar Sekarang di halaman ini.', 'Buka aplikasi ' + nm + ' dan setujui pembayaran ' + total + '.', 'Status pesanan berubah otomatis setelah pembayaran diterima.'];
+    steps = ['Tekan Saya Sudah Bayar setelah transfer.', 'Buka aplikasi ' + nm + ' dan setujui pembayaran ' + total + '.', 'Status pesanan berubah otomatis setelah pembayaran diterima.'];
   }
   return `<section class="paypanel" aria-label="Cara pembayaran"><div class="paypanel__v">${visual}</div><div class="paypanel__t"><h2>${title}</h2><ol>${steps.map(t => `<li>${t}</li>`).join('')}</ol></div></section>`;
 }
@@ -1014,16 +951,16 @@ function PageOrder(view, id) {
     const o = order;
     if (!o) { out.innerHTML = `<div class="empty"><div class="empty__ico">${ui('search', 30)}</div><h1>Invoice tidak ditemukan</h1><p>Nomor <code>${esc(id)}</code> tidak terdaftar. Periksa kembali nomornya.</p><div class="empty__act"><a class="btn btn--accent" href="/pesanan">Cek Invoice Lain</a></div></div>`; return; }
     const svc = Catalog.service(o.kind, o.serviceId), waiting = o.status === 'Menunggu Pembayaran', sc = statusClass(o.status);
-    const copy = { 'Menunggu Pembayaran': ['Menunggu pembayaran', 'Selesaikan pembayaran sebelum batas waktu.'], 'Diproses': ['Sedang diproses', 'Pembayaran diterima. Mohon tunggu sebentar.'], 'Berhasil': ['Pesanan berhasil', 'Produk sudah terkirim ke tujuan.'], 'Gagal': ['Pesanan gagal', 'Hubungi kami dengan nomor invoice ini.'], 'Dibatalkan': ['Pesanan dibatalkan', o.note || 'Pesanan ini tidak dilanjutkan.'] }[o.status];
+    const copy = { 'Menunggu Pembayaran': ['Menunggu pembayaran', 'Selesaikan pembayaran sebelum batas waktu.'], 'Diproses': ['Sedang diproses', 'Pembayaranmu sedang dicek admin.'], 'Berhasil': ['Pesanan berhasil', 'Produk sudah terkirim ke tujuan.'], 'Gagal': ['Pesanan gagal', 'Hubungi kami dengan nomor invoice ini.'], 'Dibatalkan': ['Pesanan dibatalkan', o.note || 'Pesanan ini tidak dilanjutkan.'] }[o.status];
     const icon = { ok: 'check', warn: 'clock', info: 'clock', bad: 'x', mute: 'x' }[sc];
-    const ev = [['Pesanan dibuat', o.createdAt]]; if (o.paidAt) ev.push(['Pembayaran diterima', o.paidAt]); if (o.processingAt) ev.push(['Pesanan diproses', o.processingAt]);
+    const ev = [['Pesanan dibuat', o.createdAt]]; if (o.paidAt) ev.push(['Kamu konfirmasi sudah bayar', o.paidAt]);
     if (o.status === 'Berhasil') ev.push(['Pesanan berhasil', o.doneAt]); if (o.status === 'Gagal') ev.push(['Pesanan gagal', o.doneAt || Date.now()]); if (o.status === 'Dibatalkan') ev.push(['Pesanan dibatalkan', o.doneAt]);
     const pend = waiting ? ['Menunggu pembayaran', 'Pesanan diproses', 'Selesai'] : o.status === 'Diproses' ? ['Selesai'] : [];
     out.innerHTML = `
       <section class="banner banner--${sc}" aria-labelledby="r-h"><span class="banner__ico">${o.status === 'Diproses' ? '<span class="spin" aria-hidden="true"></span>' : ui(icon, 30)}</span>
         <div class="banner__t"><h1 id="r-h">${esc(copy[0])}</h1><p>${esc(copy[1])}</p></div>
         <div class="banner__inv"><small>Nomor invoice · simpan untuk cek status</small><div><code id="inv-no">${esc(o.id)}</code><button type="button" class="btn btn--ghost btn--sm" id="copy-inv">${ui('copy', 16)} Salin</button></div></div></section>
-      ${waiting ? `<section class="payrow"><div><small>Bayar sebelum</small><b>${fmtDate(o.expiresAt)}</b></div><div><small>Sisa waktu</small><b id="cd">—</b></div><div class="payrow__act"><button type="button" class="btn btn--accent" id="pay-now">Bayar Sekarang</button><button type="button" class="btn btn--ghost" id="cancel-o">Batalkan Pesanan</button></div></section>` : ''}
+      ${waiting ? `<section class="payrow"><div><small>Bayar sebelum</small><b>${fmtDate(o.expiresAt)}</b></div><div><small>Sisa waktu</small><b id="cd">—</b></div><div class="payrow__act"><button type="button" class="btn btn--accent" id="pay-now">Saya Sudah Bayar</button><button type="button" class="btn btn--ghost" id="cancel-o">Batalkan Pesanan</button></div></section>` : ''}
       ${waiting ? payPanel(o) : ''}
       <div class="dgrid">
         <section class="card"><h2>Rincian pesanan</h2><dl class="sum"><div><dt>Layanan</dt><dd>${esc(o.serviceName)}</dd></div><div><dt>Produk</dt><dd>${esc(o.productName)}</dd></div>${(o.targets || []).map(t => `<div><dt>${esc(t.label)}</dt><dd>${esc(t.mask ? maskId(t.value) : t.value)}</dd></div>`).join('')}<div><dt>Harga</dt><dd>${rp(o.subtotal)}</dd></div><div><dt>Biaya admin</dt><dd>${rp(o.fee)}</dd></div><div><dt>Metode bayar</dt><dd>${esc(o.methodName)}</dd></div><div class="sum--tot"><dt>Total</dt><dd>${rp(o.total)}</dd></div></dl>${svc ? `<a class="btn btn--ink btn--block" style="margin-top:14px" href="${Catalog.href(svc, o.productId)}">Pesan Lagi</a>` : ''}</section>
@@ -1042,14 +979,14 @@ function PageOrder(view, id) {
   }
   if (order) render();
   refresh();
-  poll = setInterval(() => { if (!order || order.status === 'Menunggu Pembayaran' || order.status === 'Diproses') refresh(); }, 1200);
+  poll = setInterval(() => { if (!order || order.status === 'Menunggu Pembayaran' || order.status === 'Diproses') refresh(); }, 8000);
   tick = setInterval(updateCd, 1000);
   out.addEventListener('click', async e => {
     const cp = e.target.closest('[data-copy]'); if (cp) Toast.show(await copyText(cp.dataset.copy) ? 'Berhasil disalin' : 'Gagal menyalin', 'ok');
     if (e.target.closest('#copy-inv')) Toast.show(await copyText(order.id) ? 'Nomor invoice disalin' : 'Gagal menyalin', 'ok');
     if (e.target.closest('#pay-now')) {
       const b = $('#pay-now', view); b.disabled = true; b.textContent = 'Memproses…';
-      try { const r = await Api.payOrder(order.id); if (r.redirectUrl) { location.href = r.redirectUrl; return; } if (!alive) return; order = r.order; render(); Toast.show('Pembayaran diterima'); }
+      try { const r = await Api.payOrder(order.id); if (r.redirectUrl) { location.href = r.redirectUrl; return; } if (!alive) return; order = r.order; render(); Toast.show('Terima kasih, pembayaranmu akan kami cek'); }
       catch (x) { Toast.show(x.message, 'err'); if (alive) { b.disabled = false; b.textContent = 'Bayar Sekarang'; } }
     }
     if (e.target.closest('#cancel-o')) {
@@ -1075,7 +1012,7 @@ function PageHelp(view, sec) {
   const legal = k => `<details id="${k}"${sec === k ? ' open' : ''}><summary>${esc(LEGAL[k].title)}<span class="faq__pm" aria-hidden="true"></span></summary><div class="legal">${LEGAL[k].items.map((it, i) => `<h3>${i + 1}. ${esc(it[0])}</h3><p>${esc(it[1])}</p>`).join('')}</div></details>`;
   view.innerHTML = `<div class="wrap pg pg--narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a>${ui('chevR', 14)}<span aria-current="page">Bantuan</span></nav>
-    <header class="ph"><h1>Ada yang bisa dibantu?</h1></header>
+    <header class="ph"><h1>Pusat bantuan.</h1></header>
     <div class="filters"><div class="search"><label class="sr" for="h-q">Cari pertanyaan</label>${ui('search', 18)}<input id="h-q" type="search" placeholder="Cari pertanyaan" autocomplete="off"></div></div>
     <section class="card hcard"><h2>Pertanyaan umum</h2><div class="faq" id="faq"></div></section>
     <section class="card hcard" id="kontak"><h2>Hubungi kami</h2><dl class="contact">${contact.map(c => `<div><dt>${c[0]}</dt><dd>${c[1]}</dd></div>`).join('')}</dl><p class="muted">Sertakan nomor invoice supaya pertanyaan lebih cepat ditangani.</p></section>
@@ -1175,7 +1112,7 @@ function PageNotFound(view) {
 /* app.js — kerangka: header putih bergaris hitam tebal, tombol aktif berbentuk pil hitam, tanpa menu di mobile, footer kuning berisi semua tautan. */
 (function () {
   const LINKS = [['home', 'Beranda', '#/'], ['ppob', 'Isi Ulang & Tagihan', '#/isi-ulang'], ['game', 'Top Up Game', '#/topup'], ['pesanan', 'Cek Transaksi', '#/pesanan']];
-  const top = () => `<div class="util"><div class="util__in"><span>Tanpa akun · Status transaksi dicek lewat nomor invoice</span><nav aria-label="Tautan cepat"><a href="/bantuan" data-nav="help">Bantuan</a><a href="/bantuan/syarat">Syarat</a><a href="/bantuan/privasi">Privasi</a></nav></div></div>
+  const top = () => `<div class="util"><div class="util__in"><span>Pesan tanpa daftar · Simpan nomor invoice kamu</span><nav aria-label="Tautan cepat"><a href="/bantuan" data-nav="help">Bantuan</a><a href="/bantuan/syarat">Syarat</a><a href="/bantuan/privasi">Privasi</a></nav></div></div>
     <div class="top__in">${logoFull()}
     <nav class="top__links" aria-label="Navigasi utama">${LINKS.map(l => `<a href="${l[2]}" data-nav="${l[0]}">${l[1]}</a>`).join('')}</nav>
     <div class="top__r"><button type="button" class="top__find" data-open-palette aria-label="Cari layanan atau game (Ctrl+K)">${ui('search', 18)}<span>Cari</span><kbd>Ctrl K</kbd></button>
@@ -1189,16 +1126,17 @@ function PageNotFound(view) {
     if (SITE.hours) c.push(`<li>${esc(SITE.hours)}</li>`);
     if (SITE.address) c.push(`<li>${esc(SITE.address)}</li>`);
     return `<div class="wrap"><div class="ft">
-      <div class="ft__a">${logoFull()}<p>Isi pulsa, bayar tagihan, voucher digital, dan top up game dengan harga yang terlihat sebelum bayar.</p></div>
+      <div class="ft__a">${logoFull()}<p>Tempat isi ulang, bayar tagihan, dan beli voucher game, dengan total yang tampil sebelum bayar.</p></div>
       <div><h3>Layanan</h3><ul>${PPOB.slice(0, 5).map(s => `<li><a href="${Catalog.href(s)}">${esc(s.short || s.name)}</a></li>`).join('')}<li><a href="/topup">Top Up Game</a></li></ul></div>
       <div><h3>Bantuan</h3><ul><li><a href="/pesanan">Cek Transaksi</a></li><li><a href="/bantuan">Pertanyaan Umum</a></li><li><a href="/bantuan/syarat">Syarat &amp; Ketentuan</a></li><li><a href="/bantuan/privasi">Kebijakan Privasi</a></li></ul></div>
       <div><h3>Kontak</h3><ul>${c.join('')}</ul></div></div>
       <div class="ft__pay"><span>Metode bayar</span>${PAY_METHODS.map(m => `<i>${esc(m.name)}</i>`).join('')}</div>
       <p class="ft__copy">© ${new Date().getFullYear()} ${esc(SITE.legalName || SITE.name)}</p></div>`;
   }
-  function boot() {
+  async function boot() {
     const topEl = $('#top'), ft = $('#site-footer'), skip = $('#skip'), view = $('#view');
     if (!topEl || !ft || !view) { setTimeout(boot, 30); return; }
+    await loadStore();
     topEl.innerHTML = top();
     ft.innerHTML = footer();
     Palette.init();

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Admin — Mercura Digital</title>
+<link rel="icon" href="/icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3A1222;--pink:#F7567C;--sun:#FFFAE3;--bg:#FCFCFC;--line:#EFDCD8;--muted:#7A5A66}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 'Be Vietnam Pro',system-ui,sans-serif}
+h1,h2,.num,.brand{font-family:Poppins,system-ui,sans-serif;letter-spacing:-.02em;margin:0}h1{font-size:26px}h2{font-size:18px}
+input,select,button{font:inherit;color:inherit;min-height:44px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;max-width:100%}
+button{cursor:pointer;font-weight:600}.primary{background:var(--pink);color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}.brand img{width:34px;height:34px}
+#login{max-width:360px;margin:10vh auto;padding:28px;background:#fff;border:2px solid var(--ink);border-radius:24px;display:grid;gap:14px}
+#login label{display:grid;gap:6px}
+.shell{display:grid;min-height:100vh;grid-template-columns:minmax(0,1fr);align-content:start}
+aside{background:var(--ink);color:#fff;padding:16px;display:flex;flex-direction:column;gap:14px}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav button{border:0;background:none;color:#fff;text-align:left;white-space:nowrap}nav button[aria-current=page]{background:var(--pink)}
+#out{background:none;color:#fff;border-color:#fff6}
+main{padding:20px 16px 48px;min-width:0}
+@media (min-width:900px){.shell{grid-template-columns:230px minmax(0,1fr);align-content:stretch}nav{flex-direction:column}aside{padding:22px 16px}#out{margin-top:auto}main{padding:32px}}
+.head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:18px}
+#msg{color:#C02650;min-height:1.5em;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+@media (min-width:1000px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat{border:1.5px solid var(--line);border-radius:18px;padding:16px;background:#fff}.stat:first-child{background:var(--pink);border-color:var(--pink);color:#fff}
+.num{display:block;font-size:24px;font-weight:800;overflow-wrap:anywhere}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:6px 16px}
+.item{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 0;overflow-wrap:anywhere}
+.item+.item{border-top:1px solid var(--line)}.item>div:first-child{flex:1 1 230px;min-width:0}.item small{display:block;color:var(--muted)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ctl input[type=number]{width:140px}.ctl label{display:flex;gap:6px;align-items:center}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--pink)}
+.tag{display:inline-block;border-radius:99px;padding:0 10px;font-size:12px;font-weight:600;background:var(--sun);border:1px solid var(--ink)}
+form.set{display:grid;gap:14px;max-width:460px}form.set label{display:grid;gap:6px}#qris{max-width:220px;border:1.5px solid var(--line);border-radius:12px}
+</style>
+
+<form id="login">
+  <span class="brand"><img src="/icon.svg" alt="">Mercura Digital</span>
+  <h2>Masuk admin</h2>
+  <label>Email <input id="email" type="email" required autocomplete="username"></label>
+  <label>Password <input id="pass" type="password" required autocomplete="current-password"></label>
+  <button class="primary">Masuk</button>
+  <p id="lmsg" role="alert" style="color:#C02650;margin:0"></p>
+</form>
+
+<div class="shell" id="dash" hidden>
+  <aside>
+    <span class="brand"><img src="/icon.svg" alt="">Mercura Digital</span>
+    <nav aria-label="Menu admin">
+      <button data-tab="ringkasan">Ringkasan</button><button data-tab="pesanan">Pesanan</button>
+      <button data-tab="produk">Produk &amp; harga</button><button data-tab="pengaturan">Pengaturan</button>
+    </nav>
+    <button id="out">Keluar</button>
+  </aside>
+  <main>
+    <div class="head"><h1 id="title"></h1><button id="reload">Muat ulang</button></div>
+    <p id="msg" role="status"></p>
+    <div id="view"></div>
+  </main>
+</div>
+
+<script>
+const URL_ = 'https://kgntlpmmbmqycdkddydp.supabase.co', KEY = 'sb_publishable_V1SWwxxRw8exQKTY74zRKg_I6W7fTZ3';
+const STATUS = ['Menunggu Pembayaran', 'Diproses', 'Berhasil', 'Gagal', 'Dibatalkan'];
+const TITLES = { ringkasan: 'Ringkasan', pesanan: 'Pesanan', produk: 'Produk & harga', pengaturan: 'Pengaturan' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const rp = n => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+let token = sessionStorage.getItem('mcd.admin'), tab = 'ringkasan', orders = [], products = [], settings = {}, fStatus = '', fSvc = '';
+
+async function call(path, opts = {}) {
+  const r = await fetch(URL_ + path, { ...opts, headers: { apikey: KEY, 'Content-Type': 'application/json', ...(token && { Authorization: 'Bearer ' + token }), ...opts.headers } });
+  const text = await r.text(), d = text ? JSON.parse(text) : null;
+  if (r.status === 401 && token) logout();
+  if (!r.ok) throw new Error(d?.error_description || d?.msg || d?.message || 'Gagal.');
+  return d;
+}
+// an update blocked by RLS returns 200 with no rows, so require one row back
+async function patch(path, body) {
+  const rows = await call(path, { method: 'PATCH', body: JSON.stringify(body), headers: { Prefer: 'return=representation' } });
+  if (!rows.length) throw new Error('Tidak tersimpan. Coba masuk ulang.');
+}
+function logout() { token = null; sessionStorage.removeItem('mcd.admin'); $('#dash').hidden = true; $('#login').hidden = false; }
+async function load() {
+  try {
+    if (!await call('/rest/v1/rpc/is_admin', { method: 'POST', body: '{}' })) { logout(); $('#lmsg').textContent = 'Akun ini belum jadi admin.'; return; }
+    const [o, p, s] = await Promise.all([
+      call('/rest/v1/orders?select=*&order=created_at.desc&limit=1000'),
+      call('/rest/v1/products?select=*&order=service_name,price'),
+      call('/rest/v1/settings?select=*')]);
+    orders = o; products = p; settings = Object.fromEntries(s.map(x => [x.key, x.value]));
+    $('#login').hidden = true; $('#dash').hidden = false; $('#msg').textContent = ''; render();
+  } catch (e) { $('#msg').textContent = $('#lmsg').textContent = e.message; }
+}
+
+const orderRow = o => `<div class="item"><div><b>${esc(o.product_name)} · ${rp(o.total)}</b><small>${esc(o.id)} · ${new Date(o.created_at).toLocaleString('id-ID')}</small><small>${esc(o.service_name)} — ${o.targets.map(t => esc(t.label) + ': ' + esc(t.value)).join(', ')}</small></div>
+  <select data-order="${esc(o.id)}" aria-label="Status ${esc(o.id)}">${STATUS.map(x => `<option ${x === o.status ? 'selected' : ''}>${x}</option>`).join('')}</select></div>`;
+const list = (rows, empty) => `<div class="card">${rows.join('') || `<p>${empty}</p>`}</div>`;
+
+function render() {
+  $('#title').textContent = TITLES[tab];
+  document.querySelectorAll('[data-tab]').forEach(b => b.toggleAttribute('aria-current', false) || (b.dataset.tab === tab && b.setAttribute('aria-current', 'page')));
+  const v = $('#view');
+  if (tab === 'ringkasan') {
+    const today = new Date().toDateString(), ok = orders.filter(o => o.status === 'Berhasil'), wait = orders.filter(o => o.status === 'Diproses');
+    const stats = [['Perlu dicek', wait.length], ['Pesanan hari ini', orders.filter(o => new Date(o.created_at).toDateString() === today).length], ['Pesanan berhasil', ok.length], ['Omzet berhasil', rp(ok.reduce((a, o) => a + o.total, 0))]];
+    v.innerHTML = `<div class="stats">${stats.map(s => `<div class="stat"><span>${s[0]}</span><span class="num">${s[1]}</span></div>`).join('')}</div><h2 style="margin-bottom:10px">Perlu dicek pembayarannya</h2>${list(wait.map(orderRow), 'Tidak ada pesanan yang menunggu.')}`;
+  } else if (tab === 'pesanan') {
+    v.innerHTML = `<p><select id="fstatus" aria-label="Saring status"><option value="">Semua status</option>${STATUS.map(x => `<option ${x === fStatus ? 'selected' : ''}>${x}</option>`).join('')}</select></p>${list(orders.filter(o => !fStatus || o.status === fStatus).map(orderRow), 'Belum ada pesanan.')}`;
+  } else if (tab === 'produk') {
+    const names = [...new Set(products.map(p => p.service_name))]; fSvc = fSvc || names[0];
+    v.innerHTML = `<p><select id="fsvc" aria-label="Pilih layanan">${names.map(n => `<option ${n === fSvc ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></p>${list(products.map((p, i) => p.service_name !== fSvc ? '' : `<div class="item"><div><b>${esc(p.name)}</b><small>${p.active ? 'Dijual' : 'Disembunyikan'}</small></div><div class="ctl"><input type="number" min="1" step="1" value="${p.price}" data-price="${i}" aria-label="Harga ${esc(p.name)}"><label><input type="checkbox" data-active="${i}" ${p.active ? 'checked' : ''}> Aktif</label></div></div>`).filter(Boolean), 'Belum ada produk.')}`;
+  } else {
+    v.innerHTML = `<form class="set" id="set"><label>Gambar QRIS (PNG, JPG, atau WebP, maks. 2 MB)<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
+      ${settings.qris_url ? `<img id="qris" src="${esc(settings.qris_url)}" alt="QRIS yang tampil di toko">` : '<p>Belum ada QRIS. Pembeli melihat "QRIS belum tersedia".</p>'}
+      <label>Nomor WhatsApp<input id="wa" inputmode="tel" value="${esc(settings.whatsapp)}" placeholder="08xxxxxxxxxx"></label>
+      <label>Email bantuan<input id="mail" type="email" value="${esc(settings.email)}" placeholder="halo@mercuradigital.com"></label>
+      <button class="primary">Simpan</button></form>`;
+  }
+}
+
+$('#view').onchange = async e => {
+  const t = e.target;
+  if (t.id === 'fstatus') { fStatus = t.value; return render(); }
+  if (t.id === 'fsvc') { fSvc = t.value; return render(); }
+  try {
+    if (t.dataset.order) {
+      await patch('/rest/v1/orders?id=eq.' + encodeURIComponent(t.dataset.order), { status: t.value, done_at: ['Berhasil', 'Gagal', 'Dibatalkan'].includes(t.value) ? new Date().toISOString() : null });
+    } else if (t.dataset.price || t.dataset.active) {
+      const p = products[t.dataset.price ?? t.dataset.active], body = t.dataset.price ? { price: Number(t.value) } : { active: t.checked };
+      if ('price' in body && !(Number.isInteger(body.price) && body.price > 0)) throw new Error('Harga harus angka bulat di atas 0.');
+      await patch(`/rest/v1/products?kind=eq.${p.kind}&service_id=eq.${p.service_id}&pid=eq.${p.pid}`, body);
+    } else return;
+    await load(); $('#msg').textContent = 'Tersimpan.';
+  } catch (x) { await load(); $('#msg').textContent = x.message; }
+};
+$('#view').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const file = $('#file').files[0], rows = [{ key: 'whatsapp', value: $('#wa').value.trim() }, { key: 'email', value: $('#mail').value.trim() }];
+    if (file) {
+      const name = 'qris-' + Date.now() + '.' + file.type.split('/')[1];
+      await call('/storage/v1/object/brand/' + name, { method: 'POST', body: file, headers: { 'Content-Type': file.type } });
+      rows.push({ key: 'qris_url', value: URL_ + '/storage/v1/object/public/brand/' + name });
+    }
+    await call('/rest/v1/settings', { method: 'POST', body: JSON.stringify(rows), headers: { Prefer: 'resolution=merge-duplicates' } });
+    await load(); $('#msg').textContent = 'Pengaturan disimpan.';
+  } catch (x) { $('#msg').textContent = x.message; }
+};
+$('#login').onsubmit = async e => {
+  e.preventDefault(); token = null; $('#lmsg').textContent = '';
+  try {
+    token = (await call('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email: $('#email').value, password: $('#pass').value }) })).access_token;
+    sessionStorage.setItem('mcd.admin', token); $('#pass').value = ''; load();
+  } catch (x) { $('#lmsg').textContent = x.message; }
+};
+document.querySelector('nav').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; $('#msg').textContent = ''; render(); } };
+$('#reload').onclick = load; $('#out').onclick = logout;
+if (token) load();
+</script>
+</html>
