@@ -55,6 +55,15 @@ nav{flex-direction:column;overflow:auto;padding:12px 14px}nav span{display:block
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ctl input[type=number]{width:140px}.ctl label{display:flex;gap:6px;align-items:center}
 input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--acc)}
 form.set{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:520px;padding:22px}form.set input{width:100%;min-width:0}form.set label{display:grid;gap:6px;font-weight:700}#qris{max-width:220px;border:1.5px solid var(--line);border-radius:12px}
+fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}fieldset:disabled input{background:var(--bg);opacity:.75;cursor:not-allowed}fieldset:disabled input[type=file],fieldset:disabled label:has(input[type=file]){display:none}
+/* lunak: garis tipis, bayangan halus (bukan brutalis) */
+.hard,#login{border:1px solid var(--line);box-shadow:0 6px 20px rgba(20,20,20,.06)}
+input,select,button{border:1px solid var(--line)}
+.btn,.btn:hover{box-shadow:0 2px 8px rgba(20,20,20,.08);transform:none}.btn:hover{filter:brightness(.97)}
+button.primary{border-color:transparent}
+nav button{border-color:transparent}nav button[aria-current=page]{border-color:transparent;box-shadow:none}
+aside{border-color:var(--line)!important}.sbrand,#out{border-color:var(--line)!important}
+.todo{border:1px solid var(--line)}
 </style>
 
 <div class="login" id="loginwrap">
@@ -95,6 +104,7 @@ form.set{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:520
 const URL_ = 'https://kgntlpmmbmqycdkddydp.supabase.co', KEY = 'sb_publishable_V1SWwxxRw8exQKTY74zRKg_I6W7fTZ3';
 const STATUS = ['Menunggu Pembayaran', 'Diproses', 'Berhasil', 'Gagal', 'Dibatalkan'];
 const TITLES = { ringkasan: ['Dashboard', 'Ringkasan transaksi Mercura Digital'], pesanan: ['Transaksi', 'Cek pembayaran dan ubah status'], produk: ['Produk & Harga', 'Harga di sini langsung dipakai toko'], pengaturan: ['Pembayaran & Brand', 'QRIS dan kontak yang tampil di toko'] };
+let editing = false;
 let month = new Date().toLocaleDateString('sv').slice(0, 7);
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -130,6 +140,8 @@ const orderRow = o => `<div class="item"><div><b>${esc(o.product_name)} · ${rp(
   <select data-order="${esc(o.id)}" aria-label="Status ${esc(o.id)}">${STATUS.map(x => `<option ${x === o.status ? 'selected' : ''}>${x}</option>`).join('')}</select></div>`;
 const list = (rows, empty) => `<div class="card hard">${rows.join('') || `<p>${empty}</p>`}</div>`;
 
+// once something is saved the form is read-only until Edit is pressed
+const locked = () => !editing && !!(settings.qris_url || settings.whatsapp || settings.email);
 function render() {
   $('#title').textContent = TITLES[tab][0]; $('#sub').textContent = TITLES[tab][1];
   $('#month').hidden = tab !== 'ringkasan'; $('#month').value = month;
@@ -151,11 +163,11 @@ function render() {
     const names = [...new Set(products.map(p => p.service_name))]; fSvc = fSvc || names[0];
     v.innerHTML = `<p><select id="fsvc" aria-label="Pilih layanan">${names.map(n => `<option ${n === fSvc ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></p>${list(products.map((p, i) => p.service_name !== fSvc ? '' : `<div class="item"><div><b>${esc(p.name)}</b><small>${p.active ? 'Dijual' : 'Disembunyikan'}</small></div><div class="ctl"><input type="number" min="1" step="1" value="${p.price}" data-price="${i}" aria-label="Harga ${esc(p.name)}"><label><input type="checkbox" data-active="${i}" ${p.active ? 'checked' : ''}> Aktif</label></div></div>`).filter(Boolean), 'Belum ada produk.')}`;
   } else {
-    v.innerHTML = `<form class="set hard" id="set"><label>Gambar QRIS (PNG, JPG, atau WebP, maks. 2 MB)<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
+    v.innerHTML = `<form class="set hard" id="set"><fieldset ${locked() ? 'disabled' : ''}><label>Gambar QRIS (PNG, JPG, atau WebP, maks. 2 MB)<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
       ${settings.qris_url ? `<img id="qris" src="${esc(settings.qris_url)}" alt="QRIS yang tampil di toko">` : '<p>Belum ada QRIS. Pembeli melihat "QRIS belum tersedia".</p>'}
       <label>Nomor WhatsApp<input id="wa" inputmode="tel" value="${esc(settings.whatsapp)}" placeholder="08xxxxxxxxxx"></label>
       <label>Email bantuan<input id="mail" type="email" value="${esc(settings.email)}" placeholder="halo@mercuradigital.com"></label>
-      <button class="primary btn">Simpan</button></form>`;
+      </fieldset>${locked() ? '<button type="button" class="primary btn" id="edit">Edit</button>' : '<button class="primary btn">Simpan</button>'}</form>`;
   }
 }
 
@@ -184,7 +196,7 @@ $('#view').onsubmit = async e => {
       rows.push({ key: 'qris_url', value: URL_ + '/storage/v1/object/public/brand/' + name });
     }
     await call('/rest/v1/settings', { method: 'POST', body: JSON.stringify(rows), headers: { Prefer: 'resolution=merge-duplicates' } });
-    await load(); $('#msg').textContent = 'Pengaturan disimpan.';
+    editing = false; await load(); $('#msg').textContent = 'Pengaturan disimpan.';
   } catch (x) { $('#msg').textContent = x.message; }
 };
 $('#login').onsubmit = async e => {
@@ -196,8 +208,8 @@ $('#login').onsubmit = async e => {
 };
 $('#month').onchange = e => { month = e.target.value || month; render(); };
 $('#eye').onclick = () => { const p = $('#pass'), show = p.type === 'password'; p.type = show ? 'text' : 'password'; $('#eye').textContent = show ? 'Tutup' : 'Lihat'; $('#eye').setAttribute('aria-pressed', show); };
-$('#view').onclick = e => { const g = e.target.closest('[data-go]'); if (g) { fStatus = 'Diproses'; tab = g.dataset.go; render(); } };
-document.querySelector('nav').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; $('#msg').textContent = ''; render(); } };
+$('#view').onclick = e => { if (e.target.id === 'edit') { e.preventDefault(); editing = true; $('#msg').textContent = ''; render(); return; } const g = e.target.closest('[data-go]'); if (g) { fStatus = 'Diproses'; tab = g.dataset.go; render(); } };
+document.querySelector('nav').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { editing = false; tab = b.dataset.tab; $('#msg').textContent = ''; render(); } };
 $('#reload').onclick = load; $('#out').onclick = logout;
 if (token) load();
 </script>
