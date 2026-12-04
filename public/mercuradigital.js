@@ -679,14 +679,16 @@ function PageHome(view) {
   const faq = FAQ.slice(0, 4).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('');
 
   view.innerHTML = `
-  <section class="k-hero" aria-labelledby="h1"><div class="wrap k-hero__in">
-    <div class="k-hero__txt">
-      <p class="k-pill">Pulsa · Tagihan · Voucher game</p>
-      <h1 id="h1">Isi ulang apa saja, <span class="k-nb"><span class="k-hl">totalnya jelas</span></span> dari awal.</h1>
-      <p class="k-sub">Dari kuota, listrik, dan saldo dompet digital sampai item game. Pesan tanpa daftar, lalu pantau lewat nomor invoice.</p>
-      <div class="k-cta"><a class="btn btn--accent btn--lg" href="/topup">Top Up Game ${ui('arrow', 18)}</a><a class="btn btn--ghost btn--lg" href="/isi-ulang">Pulsa &amp; Tagihan</a></div>
+  <section class="mh" aria-labelledby="h1"><div class="mh__box">
+    <div class="mh__txt">
+      <p class="mh__pill">${ui('game', 20)}Pulsa • Tagihan • Voucher Game</p>
+      <h1 id="h1">Isi Ulang Apa Saja,<br>Lebih Mudah,<br>Cepat, dan <span>Aman.</span></h1>
+      <p class="mh__sub">Dari kuota, listrik, dan saldo dompet digital sampai item game. Pesan tanpa daftar, proses instan, dan bisa cek status lewat nomor invoice.</p>
+      <div class="mh__cta"><a class="mh__btn mh__btn--main" href="/topup">Top Up Sekarang ${ui('arrow', 20)}</a><a class="mh__btn" href="/isi-ulang">Cek Tagihan</a></div>
+      <ul class="mh__feat">${[['<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', 'Proses Instan', 'Hitungan Detik'], ['<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/>', 'Transaksi Aman', 'dan Terpercaya'], ['<path d="M4 14v-2a8 8 0 0116 0v2"/><path d="M4 14h3v6H5a1 1 0 01-1-1zM20 14h-3v6h2a1 1 0 001-1z"/>', 'Bantuan Cepat', 'Siap Membantu']].map(x => `<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x[0]}</svg></i><span><b>${x[1]}</b>${x[2]}</span></li>`).join('')}</ul>
     </div>
-    <div class="k-hero__vis">${heroCards()}</div>
+    <img class="mh__full" src="/hero/full.webp" alt="Isi ulang apa saja, lebih mudah, cepat, dan aman. Pulsa, tagihan, dan voucher game." width="1855" height="848"><a class="mh__hot mh__hot--1" href="/topup" aria-label="Top Up Sekarang"></a><a class="mh__hot mh__hot--2" href="/isi-ulang" aria-label="Cek Tagihan"></a>
+    <img class="mh__phone" src="/hero/phone.webp" alt="Ponsel menampilkan menu Mercura Digital: pulsa, paket data, token PLN, voucher game, saldo e-wallet, dan tagihan" width="945" height="848">
   </div></section>
   <div class="k-band" aria-label="Harga mulai dari"><ul class="k-band__track">${tick}</ul><ul class="k-band__track" aria-hidden="true">${tick}</ul></div>
 
