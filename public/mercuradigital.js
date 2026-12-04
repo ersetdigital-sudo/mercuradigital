@@ -1168,8 +1168,8 @@ function PageNotFound(view) {
     ft.innerHTML = footer();
     Palette.init();
     // menu HP: tutup setelah memilih, klik di luar, atau Escape
-    const shut = () => $$('.mnav[open]').forEach(d => { d.open = false; });
-    document.addEventListener('click', e => { const d = e.target.closest('.mnav'); if (!d || e.target.closest('a')) shut(); });
+    const shut = () => $$('.mnav[open]').forEach(x => { x.open = false; });
+    document.addEventListener('click', e => { if (!e.target.closest('.mnav summary, .mnav nav') || e.target.closest('a')) shut(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
     if (skip) skip.addEventListener('click', e => { e.preventDefault(); view.focus(); view.scrollIntoView(); });
     Router.start();
