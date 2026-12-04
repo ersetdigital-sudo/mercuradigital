@@ -20,7 +20,7 @@ const SITE = {
 
 /* Metode bayar. fee: persen dari total, atau flat. Dibulatkan ke atas. */
 const PAY_METHODS = [
-  { id: 'qris',      name: 'QRIS',             desc: 'Semua e-wallet & m-banking', mark: 'QR', color: '#121212', fee: { type: 'percent', value: 0.7 } }
+  { id: 'qris',      name: 'QRIS',             desc: 'Semua e-wallet & m-banking', mark: 'QR', color: '#121212', fee: { type: 'flat', value: 0 } }
 ];
 
 
@@ -129,7 +129,7 @@ const PAGES = [
 
 const FAQ = [
   ['Gimana urutan memesannya?', 'Pilih layanan, tulis tujuan, tentukan nominal, lalu bayar memakai QRIS dari halaman detail pesanan.'],
-  ['Bisa bayar pakai apa?', 'QRIS, yang bisa dipindai dari aplikasi e-wallet maupun m-banking. Biaya admin tertulis sebelum kamu membayar.'],
+  ['Bisa bayar pakai apa?', 'QRIS, yang bisa dipindai dari aplikasi e-wallet maupun m-banking. Tidak ada biaya admin tambahan.'],
   ['Ada batas waktu bayar?', 'Ada, 24 jam sejak pesanan dibuat. Lewat dari itu pesanan otomatis dibatalkan.'],
   ['Cara melihat status pesanan?', 'Masuk ke menu Cek Transaksi dan tempel nomor invoice. Statusnya: Menunggu Pembayaran, Diproses, Berhasil, Gagal, atau Dibatalkan.'],
   ['Terlanjur salah isi ID atau nomor?', 'Cek ulang sebelum membayar. Pesanan yang sudah berhasil tidak bisa ditarik kembali. Kalau ada kendala, hubungi kami dengan nomor invoice.'],
@@ -141,7 +141,7 @@ const LEGAL = {
   syarat: { title: 'Syarat & Ketentuan', items: [
     ['Penggunaan layanan', 'Dengan memakai situs ini, Anda menyatakan data yang dimasukkan benar dan transaksi dilakukan untuk keperluan yang sah.'],
     ['Ketepatan data', 'Anda bertanggung jawab atas ketepatan ID game, nomor tujuan, nomor pelanggan, atau email. Kesalahan input yang sudah berhasil diproses tidak dapat dibatalkan.'],
-    ['Harga dan biaya', 'Harga dan biaya admin ditampilkan sebelum pesanan dibuat. Harga dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.'],
+    ['Harga dan biaya', 'Harga ditampilkan sebelum pesanan dibuat, tanpa biaya admin tambahan. Harga dapat berubah sewaktu-waktu tanpa pemberitahuan terlebih dahulu.'],
     ['Pembayaran', 'Pesanan harus dibayar sebelum batas waktu yang tertera. Pesanan yang melewati batas waktu dibatalkan otomatis.'],
     ['Pemrosesan dan pengembalian dana', 'Pesanan diproses setelah pembayaran terkonfirmasi. Bila pesanan gagal, pengembalian dana mengikuti metode bayar yang digunakan.'],
     ['Perubahan ketentuan', 'Ketentuan dapat diperbarui dari waktu ke waktu. Versi terbaru selalu tersedia di halaman ini.']
@@ -671,10 +671,10 @@ function PageHome(view) {
   const steps = [['Tentukan kebutuhan', 'Buka layanan atau game yang kamu cari.'], ['Lengkapi tujuan', 'Tulis nomor atau ID, pilih nominalnya, dan periksa harganya.'], ['Scan QRIS', 'Bayar dari aplikasi apa pun, simpan nomor invoicenya.']]
     .map((s, i) => `<li class="k-step k-step--${i + 1}"><span class="k-step__n">Langkah ${i + 1}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
   const facts = [[GAMES.length, 'judul game'], [PPOB.length, 'jenis isi ulang dan tagihan'], [PAY_METHODS[0].name, 'satu kode untuk e-wallet dan m-banking']].map((f, i) => `<li class="k-fact k-fact--${i + 1}"><b>${f[0]}</b><span>${f[1]}</span></li>`).join('');
-  const why = [['Totalnya kelihatan dulu', 'Harga produk dan biaya admin muncul sebelum kamu menekan bayar.'], ['Tidak perlu daftar', 'Tak ada kata sandi untuk diingat. Cukup simpan nomor invoice.'], ['Bisa dibatalkan', 'Selama belum dibayar, pesanan bisa kamu batalkan sendiri.'], ['Waktu bayar 24 jam', 'Lewat dari itu pesanan batal otomatis.'], ['Ada tempat bertanya', 'Jawaban umum dan kontak ada di halaman Bantuan.']]
+  const why = [['Totalnya kelihatan dulu', 'Harga muncul sebelum kamu menekan bayar, tanpa biaya admin tambahan.'], ['Tidak perlu daftar', 'Tak ada kata sandi untuk diingat. Cukup simpan nomor invoice.'], ['Bisa dibatalkan', 'Selama belum dibayar, pesanan bisa kamu batalkan sendiri.'], ['Waktu bayar 24 jam', 'Lewat dari itu pesanan batal otomatis.'], ['Ada tempat bertanya', 'Jawaban umum dan kontak ada di halaman Bantuan.']]
     .map(w => `<li><b>${w[0]}</b><small>${w[1]}</small></li>`).join('');
-  const ex = Catalog.service('ppob', 'pulsa').products.slice(0, 2).pop(), exFee = Pricing.fee(PAY_METHODS[0], ex.price);
-  const struk = `<figure class="k-struk"><figcaption><b>${esc(SITE.name)}</b><small>Contoh rincian pesanan</small></figcaption><dl><div><dt>${esc(ex.name)}</dt><dd>${rp(ex.price)}</dd></div><div><dt>Biaya admin ${Pricing.feeLabel(PAY_METHODS[0])}</dt><dd>${rp(exFee)}</dd></div><div class="tot"><dt>Total bayar</dt><dd>${rp(ex.price + exFee)}</dd></div></dl><p>Dibayar lewat QRIS</p></figure>`;
+  const ex = Catalog.service('ppob', 'pulsa').products.slice(0, 2).pop();
+  const struk = `<figure class="k-struk"><figcaption><b>${esc(SITE.name)}</b><small>Contoh rincian pesanan</small></figcaption><dl><div><dt>${esc(ex.name)}</dt><dd>${rp(ex.price)}</dd></div><div class="tot"><dt>Total bayar</dt><dd>${rp(ex.price + exFee)}</dd></div></dl><p>Dibayar lewat QRIS</p></figure>`;
   const best = Catalog.featured.map(f => { const svc = Catalog.service(f[0], f[1]), p = Catalog.product(svc, f[2]); if (!svc || !p) return ''; return `<a class="bst" href="${Catalog.href(svc, p.id)}">${glyphTile(svc)}<span class="bst__t"><small>${esc(svc.short || svc.name)}</small><b>${esc(p.name)}</b></span><span class="bst__p">${rp(p.price)}</span></a>`; }).join('');
   const faq = FAQ.slice(0, 4).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('');
 
@@ -785,7 +785,7 @@ function PageService(view, kind, id, query) {
     : `<div class="opts" role="radiogroup" aria-label="Pilih nominal">${svc.products.map(p => `<label class="opt"><input type="radio" name="product" value="${p.id}" ${S.productId === p.id ? 'checked' : ''}><span class="opt__body">${p.tag ? `<em class="opt__tag">${esc(p.tag)}</em>` : ''}<b>${esc(p.name)}</b><span class="opt__price">${rp(p.price)}</span></span></label>`).join('')}</div><p class="field__err" id="prod-err" role="alert"></p>`;
 
   const cardData = `<section class="kc" aria-labelledby="kc-data"><header class="kc__h"><h2 id="kc-data">${kind === 'game' ? 'Data akun' : 'Data tujuan'}</h2><p>${kind === 'game' ? 'Isi ID akun game tempat item dikirim.' : 'Isi nomor tujuan dengan teliti.'}</p></header><div class="fields">${svc.fields.map(fieldHTML).join('')}</div>${post ? '<button type="button" class="btn btn--ink" id="bill-btn" style="margin-top:14px">Cek Tagihan</button>' : ''}</section>`;
-  const cardProd = `<section class="kc" aria-labelledby="os2"><header class="kc__h"><h2 id="os2">${post ? 'Rincian tagihan' : 'Pilih nominal'}</h2><p>${post ? 'Tagihan muncul setelah data dicek.' : 'Biaya admin dihitung saat memilih pembayaran.'}</p></header>${prodHTML}</section>`;
+  const cardProd = `<section class="kc" aria-labelledby="os2"><header class="kc__h"><h2 id="os2">${post ? 'Rincian tagihan' : 'Pilih nominal'}</h2><p>${post ? 'Tagihan muncul setelah data dicek.' : 'Tanpa biaya admin tambahan.'}</p></header>${prodHTML}</section>`;
   const labels = ['Data', post ? 'Tagihan' : 'Nominal', 'Bayar'];
 
   view.innerHTML = `<div class="wrap kpg">
@@ -793,7 +793,7 @@ function PageService(view, kind, id, query) {
     <header class="co-h">${svcIconHTML(svc, 'co-h__ico')}<div><h1>${esc(svc.name)}</h1><p>${esc(svc.desc)}</p></div></header>
     <ol class="kst" id="stepper" aria-label="Progres pesanan">${labels.map((l, i) => `<li data-s="${i}"><i>${i + 1}</i><span>${l}</span></li>`).join('')}</ol>
     <form id="co-form" novalidate autocomplete="off">${cardData}${cardProd}</form></div>
-    <div class="kbar"><div class="kbar__in"><div class="kbar__t"><small id="kb-sub">Pilih nominal dulu</small><b id="kb-total">—</b></div><button type="button" class="btn btn--accent btn--lg" id="cb-btn" data-pay>Bayar dengan QRIS</button></div></div>`;
+    <div class="kbar"><div class="kbar__in"><div class="kbar__sum"><h2>Ringkasan pesanan</h2><dl class="sum" id="kb-list"></dl></div><div class="kbar__t"><small id="kb-sub">Pilih nominal dulu</small><b id="kb-total">—</b></div><button type="button" class="btn btn--accent btn--lg" id="cb-btn" data-pay>Bayar dengan QRIS</button></div></div>`;
 
   const dataOk = () => svc.fields.every(f => !validateField(f, S.values[f.key]));
   function calc() {
@@ -805,8 +805,12 @@ function PageService(view, kind, id, query) {
   }
   function paint() {
     const c = calc();
-    $('#kb-total', view).textContent = c.subtotal ? rp(c.subtotal) : '—';
-    $('#kb-sub', view).textContent = c.subtotal ? c.name : (post ? 'Cek tagihan dulu' : 'Pilih nominal dulu');
+    const rows = [['Layanan', svc.name], ['Pesanan', c.name || (post ? 'Belum dicek' : 'Belum dipilih')],
+      ...svc.fields.map(f => [f.label, S.values[f.key] || 'Belum diisi']),
+      ...(c.subtotal ? [['Harga', rp(c.subtotal)]] : [])];
+    $('#kb-list', view).innerHTML = rows.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('');
+    $('#kb-total', view).textContent = c.total ? rp(c.total) : '—';
+    $('#kb-sub', view).textContent = c.subtotal ? 'Total bayar' : (post ? 'Cek tagihan dulu' : 'Pilih nominal dulu');
     const b = $('#cb-btn', view); b.disabled = S.busy; b.textContent = S.busy ? 'Memproses…' : 'Bayar dengan QRIS';
     const bb = $('#bill-btn', view); if (bb) { bb.disabled = S.inquiring; bb.textContent = S.inquiring ? 'Memeriksa…' : S.bill ? 'Cek Ulang Tagihan' : 'Cek Tagihan'; }
     const prodDone = post ? !!S.bill : !!S.productId, dd = dataOk();
@@ -835,7 +839,7 @@ function PageService(view, kind, id, query) {
     const c = calc();
     const tg = svc.fields.map(f => `<div><dt>${esc(f.label)}</dt><dd>${esc(f.type === 'select' ? S.values[f.key] : maskId(S.values[f.key]))}</dd></div>`).join('');
     return `<div class="pm1"><span class="mk" style="--c:${c.method.color}">${c.method.mark}</span><span class="pm1__t"><b>Bayar lewat ${esc(c.method.name)}</b><small>${esc(c.method.desc)}</small></span></div>
-      <dl class="sum sum--sheet"><div><dt>Layanan</dt><dd>${esc(svc.name)}</dd></div>${tg}<div><dt>Produk</dt><dd>${esc(c.name)}</dd></div><div><dt>Harga</dt><dd>${rp(c.subtotal)}</dd></div><div><dt>Biaya admin ${esc(c.method.name)}</dt><dd>${rp(c.fee)}</dd></div><div class="sum--tot"><dt>Total bayar</dt><dd>${rp(c.total)}</dd></div></dl>
+      <dl class="sum sum--sheet"><div><dt>Layanan</dt><dd>${esc(svc.name)}</dd></div>${tg}<div><dt>Produk</dt><dd>${esc(c.name)}</dd></div><div><dt>Harga</dt><dd>${rp(c.subtotal)}</dd></div><div class="sum--tot"><dt>Total bayar</dt><dd>${rp(c.total)}</dd></div></dl>
       <p class="muted">Pastikan data tujuan sudah benar. Pesanan yang berhasil diproses tidak dapat dibatalkan.</p>`;
   }
 
@@ -983,7 +987,7 @@ function PageOrder(view, id) {
       ${waiting ? `<section class="payrow"><div><small>Bayar sebelum</small><b>${fmtDate(o.expiresAt)}</b></div><div><small>Sisa waktu</small><b id="cd">—</b></div><div class="payrow__act"><button type="button" class="btn btn--accent" id="pay-now">Saya Sudah Bayar</button><button type="button" class="btn btn--ghost" id="cancel-o">Batalkan Pesanan</button></div></section>` : ''}
       ${waiting ? payPanel(o) : ''}
       <div class="dgrid">
-        <section class="card"><h2>Rincian pesanan</h2><dl class="sum"><div><dt>Layanan</dt><dd>${esc(o.serviceName)}</dd></div><div><dt>Produk</dt><dd>${esc(o.productName)}</dd></div>${(o.targets || []).map(t => `<div><dt>${esc(t.label)}</dt><dd>${esc(t.mask ? maskId(t.value) : t.value)}</dd></div>`).join('')}<div><dt>Harga</dt><dd>${rp(o.subtotal)}</dd></div><div><dt>Biaya admin</dt><dd>${rp(o.fee)}</dd></div><div><dt>Metode bayar</dt><dd>${esc(o.methodName)}</dd></div><div class="sum--tot"><dt>Total</dt><dd>${rp(o.total)}</dd></div></dl>${svc ? `<a class="btn btn--ink btn--block" style="margin-top:14px" href="${Catalog.href(svc, o.productId)}">Pesan Lagi</a>` : ''}</section>
+        <section class="card"><h2>Rincian pesanan</h2><dl class="sum"><div><dt>Layanan</dt><dd>${esc(o.serviceName)}</dd></div><div><dt>Produk</dt><dd>${esc(o.productName)}</dd></div>${(o.targets || []).map(t => `<div><dt>${esc(t.label)}</dt><dd>${esc(t.mask ? maskId(t.value) : t.value)}</dd></div>`).join('')}<div><dt>Harga</dt><dd>${rp(o.subtotal)}</dd></div>${o.fee ? `<div><dt>Biaya admin</dt><dd>${rp(o.fee)}</dd></div>` : ''}<div><dt>Metode bayar</dt><dd>${esc(o.methodName)}</dd></div><div class="sum--tot"><dt>Total</dt><dd>${rp(o.total)}</dd></div></dl>${svc ? `<a class="btn btn--ink btn--block" style="margin-top:14px" href="${Catalog.href(svc, o.productId)}">Pesan Lagi</a>` : ''}</section>
         <section class="card"><h2>Linimasa</h2><ol class="tl">${ev.map(e => `<li class="is-done"><b>${esc(e[0])}</b><small>${fmtDate(e[1])}</small></li>`).join('')}${pend.map((p, i) => `<li${i === 0 ? ' class="is-now"' : ''}><b>${esc(p)}</b></li>`).join('')}</ol></section>
       </div>`;
     updateCd();

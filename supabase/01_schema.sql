@@ -50,7 +50,7 @@ begin
   -- shortcut: global flood cap, switch to per-IP limiting if real traffic ever reaches it
   if (select count(*) from public.orders where status = 'Menunggu Pembayaran' and created_at > now() - interval '1 hour') >= 200
   then raise exception 'Sedang terlalu ramai, coba lagi nanti.'; end if;
-  v_fee := ceil(pr.price * 7 / 1000.0);
+  v_fee := 0; -- tanpa biaya admin
   insert into public.orders (id, kind, service_id, service_name, product_id, product_name, targets, subtotal, fee, total)
   values ('MCD' || to_char(now() at time zone 'Asia/Jakarta','YYMMDD') || upper(substr(replace(gen_random_uuid()::text,'-',''),1,10)),
           pr.kind, pr.service_id, pr.service_name, pr.pid, pr.name, p_targets, pr.price, v_fee, pr.price + v_fee)

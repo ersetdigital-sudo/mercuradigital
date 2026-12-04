@@ -1057,6 +1057,19 @@ body.is-checkout .toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
 
 .opt[hidden]{display:none!important}
 .cov img,.co-h__ico{object-fit:cover}
+/* desktop: ringkasan bayar di samping form, tetap terlihat saat scroll */
+@media (min-width:1024px){
+:has(>.kbar){display:grid;grid-template-columns:minmax(0,680px) 320px;justify-content:center;align-content:start;align-items:start;column-gap:24px}
+:has(>.kbar)>.kpg{width:100%;margin:0;padding:0 0 48px}
+.kbar{position:sticky;top:96px;bottom:auto;margin-top:190px;border:var(--bd);border-radius:24px;padding:22px}
+.kbar__in{max-width:none;padding:0;margin:0;flex-direction:column;align-items:stretch;gap:16px}
+.kbar__t small{white-space:normal;font-size:14px}.kbar__t b{font-size:30px}
+.kbar .btn{width:100%;justify-content:center}
+}
+.kbar__sum{display:none}
+@media (min-width:1024px){.kbar{margin-top:56px}.kbar__sum{display:block}.kbar__sum h2{font-size:20px;margin:0 0 8px}
+.kbar__sum .sum{margin:0}.kbar__sum .sum>div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kbar__sum dt{color:var(--muted)}.kbar__sum dd{margin:0;text-align:right;font-weight:700;min-width:0;overflow-wrap:anywhere}}
 </style>
 
 
