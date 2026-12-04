@@ -85,6 +85,7 @@ form.set{max-width:640px;padding:0;gap:16px}.box{padding:22px}.box h2{font-size:
 .noqr{aspect-ratio:1;display:grid;place-items:center;border-style:dashed;color:var(--muted);text-align:center}
 form.set label.up{flex:1 1 220px;min-width:0;display:grid;gap:4px;font-weight:700}.up small{font-weight:500;color:var(--muted)}
 form.set input[type=file]{padding:8px;font-weight:500}.bar{display:flex;justify-content:flex-end}.bar .btn{min-width:140px}
+@media (max-width:1099px){.stats.three .stat:last-child{grid-column:1/-1}}
 </style>
 
 <div class="login" id="loginwrap">
@@ -176,7 +177,7 @@ function render() {
     const sum = (l, k) => l.reduce((n, o) => n + o[k], 0), cancel = inMonth.filter(o => o.status === 'Dibatalkan').length;
     const stats = l => l.map(x => `<div class="stat hard"><span>${x[0]}</span><div class="num">${x[1]}</div><small>${x[2]}</small></div>`).join('');
     const top = Object.entries(ok.reduce((m, o) => (m[o.service_name] = (m[o.service_name] || 0) + 1, m), {})).sort((x, y) => y[1] - x[1]).slice(0, 5);
-    v.innerHTML = `<div class="stats">${stats([['Omzet lunas', rp(sum(ok, 'total')), 'Dari transaksi sukses'], ['Transaksi sukses', ok.length, 'Bulan ini'], ['Menunggu bayar', inMonth.filter(o => o.status === 'Menunggu Pembayaran').length, 'Belum dibayar']])}</div>
+    v.innerHTML = `<div class="stats three">${stats([['Omzet lunas', rp(sum(ok, 'total')), 'Dari transaksi sukses'], ['Transaksi sukses', ok.length, 'Bulan ini'], ['Menunggu bayar', inMonth.filter(o => o.status === 'Menunggu Pembayaran').length, 'Belum dibayar']])}</div>
       <div class="stats three">${stats([['Total transaksi', inMonth.length, 'transaksi bulan ini'], ['Rata-rata / transaksi', rp(ok.length ? Math.round(sum(ok, 'total') / ok.length) : 0), 'nilai rata-rata'], ['Tingkat batal', (inMonth.length ? Math.round(cancel / inMonth.length * 100) : 0) + '%', 'dari transaksi bulan ini']])}</div>
       <button class="todo hard" data-go="pesanan"><span>Transaksi perlu diproses<small>${wait.length} sudah bayar, menunggu dicek</small></span><span class="count">${wait.length}</span></button>
       <div class="cols"><div class="card hard"><h2>Transaksi terbaru</h2>${orders.slice(0, 5).map(orderRow).join('') || '<p class="empty">Belum ada transaksi.</p>'}</div>
