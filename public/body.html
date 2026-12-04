@@ -1088,6 +1088,24 @@ body.is-checkout .toasts{bottom:calc(92px + env(safe-area-inset-bottom))}
 .mh__phone{display:block;width:100%;height:auto;max-width:560px;margin:0 auto}
 .mh__full,.mh__hot{display:none}
 @media (min-width:900px){.mh__box{position:relative}.mh__txt,.mh__phone{display:none}.mh__full{display:block;width:100%;height:auto}.mh__hot{display:block;position:absolute;top:67.9%;height:8.3%;border-radius:99px}.mh__hot--1{left:6.15%;width:18.4%}.mh__hot--2{left:25.55%;width:13.2%}}
+
+/* menu HP: tombol garis tiga, menggantikan deretan tab */
+.mnav{display:none}
+@media (max-width:1023px){
+  .top__links{display:none!important}.top__in{flex-wrap:nowrap!important;padding-bottom:10px;position:relative}
+  .top__r .top__cta{display:none!important}
+  .mnav{display:block}.mnav summary{list-style:none;cursor:pointer;width:44px;height:44px;border:1.5px solid var(--ink);border-radius:12px;display:grid;place-items:center;background:#fff}.mnav summary::-webkit-details-marker{display:none}
+  .mnav i,.mnav i::before,.mnav i::after{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--ink);content:""}.mnav i{position:relative}.mnav i::before,.mnav i::after{position:absolute;left:0}.mnav i::before{top:-6px}.mnav i::after{top:6px}
+  .mnav[open] i{background:transparent}.mnav[open] i::before{top:0;rotate:45deg}.mnav[open] i::after{top:0;rotate:-45deg}
+  .mnav nav{position:absolute;left:0;right:0;top:100%;z-index:60;display:grid;padding:8px 16px 16px;background:#fff;border-bottom:2.5px solid var(--ink);box-shadow:0 18px 30px rgba(0,0,0,.16)}
+  .mnav nav a{display:flex;align-items:center;min-height:52px;padding:0 14px;border-radius:12px;font-weight:700;color:var(--ink)}
+  .mnav nav a.is-active{background:var(--ink);color:var(--sun)}
+}
+
+@media (max-width:899px){.mh__phone{width:68%!important;max-width:300px!important;border-radius:20px;margin-top:6px;margin-bottom:12px}}
+
+/* desktop: hero selebar navbar, muat satu layar */
+@media (min-width:900px){.mh{background:transparent!important;padding:20px 40px}.mh__box{max-width:min(1100px,max(760px,calc((100vh - 150px) * 2.1875)))!important;border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(74,15,44,.14)}}
 </style>
 
 

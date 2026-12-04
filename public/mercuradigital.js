@@ -1143,7 +1143,8 @@ function PageNotFound(view) {
     <nav class="top__links" aria-label="Navigasi utama">${LINKS.map(l => `<a href="${l[2]}" data-nav="${l[0]}">${l[1]}</a>`).join('')}</nav>
     <div class="top__r"><button type="button" class="top__find" data-open-palette aria-label="Cari layanan atau game (Ctrl+K)">${ui('search', 18)}<span>Cari</span><kbd>Ctrl K</kbd></button>
       <a class="btn btn--accent btn--sm top__cta" href="/isi-ulang">Mulai Pesan</a>
-      <a class="btn btn--ghost btn--sm top__tx" href="/pesanan">Cek Transaksi</a></div></div>`;
+      <a class="btn btn--ghost btn--sm top__tx" href="/pesanan">Cek Transaksi</a>
+      <details class="mnav"><summary aria-label="Menu"><i></i></summary><nav aria-label="Menu">${[...LINKS, ['help', 'Bantuan', '#/bantuan']].map(l => `<a href="${l[2].slice(1)}" data-nav="${l[0]}">${l[1]}</a>`).join('')}</nav></details></div></div>`;
   function footer() {
     const c = [];
     if (SITE.email) c.push(`<li><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li>`);
@@ -1166,6 +1167,10 @@ function PageNotFound(view) {
     topEl.innerHTML = top();
     ft.innerHTML = footer();
     Palette.init();
+    // menu HP: tutup setelah memilih, klik di luar, atau Escape
+    const shut = () => $$('.mnav[open]').forEach(d => { d.open = false; });
+    document.addEventListener('click', e => { const d = e.target.closest('.mnav'); if (!d || e.target.closest('a')) shut(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
     if (skip) skip.addEventListener('click', e => { e.preventDefault(); view.focus(); view.scrollIntoView(); });
     Router.start();
   }
