@@ -674,7 +674,7 @@ function PageHome(view) {
   const why = [['Totalnya kelihatan dulu', 'Harga muncul sebelum kamu menekan bayar, tanpa biaya admin tambahan.'], ['Tidak perlu daftar', 'Tak ada kata sandi untuk diingat. Cukup simpan nomor invoice.'], ['Bisa dibatalkan', 'Selama belum dibayar, pesanan bisa kamu batalkan sendiri.'], ['Waktu bayar 24 jam', 'Lewat dari itu pesanan batal otomatis.'], ['Ada tempat bertanya', 'Jawaban umum dan kontak ada di halaman Bantuan.']]
     .map(w => `<li><b>${w[0]}</b><small>${w[1]}</small></li>`).join('');
   const ex = Catalog.service('ppob', 'pulsa').products.slice(0, 2).pop();
-  const struk = `<figure class="k-struk"><figcaption><b>${esc(SITE.name)}</b><small>Contoh rincian pesanan</small></figcaption><dl><div><dt>${esc(ex.name)}</dt><dd>${rp(ex.price)}</dd></div><div class="tot"><dt>Total bayar</dt><dd>${rp(ex.price + exFee)}</dd></div></dl><p>Dibayar lewat QRIS</p></figure>`;
+  const struk = `<figure class="k-struk"><figcaption><b>${esc(SITE.name)}</b><small>Contoh rincian pesanan</small></figcaption><dl><div><dt>${esc(ex.name)}</dt><dd>${rp(ex.price)}</dd></div><div class="tot"><dt>Total bayar</dt><dd>${rp(ex.price)}</dd></div></dl><p>Dibayar lewat QRIS</p></figure>`;
   const best = Catalog.featured.map(f => { const svc = Catalog.service(f[0], f[1]), p = Catalog.product(svc, f[2]); if (!svc || !p) return ''; return `<a class="bst" href="${Catalog.href(svc, p.id)}">${glyphTile(svc)}<span class="bst__t"><small>${esc(svc.short || svc.name)}</small><b>${esc(p.name)}</b></span><span class="bst__p">${rp(p.price)}</span></a>`; }).join('');
   const faq = FAQ.slice(0, 4).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('');
 
